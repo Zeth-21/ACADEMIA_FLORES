@@ -1,22 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito_Sans, Oswald } from "next/font/google";
 import Script from "next/script";
 import { siteConfig, withBasePath } from "@/config/siteConfig";
 import "./globals.css";
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-oswald",
-  display: "swap",
-});
-
-const nunitoSans = Nunito_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "800"],
-  variable: "--font-nunito",
-  display: "swap",
-});
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://academiaflores.edu.pe";
@@ -114,12 +99,18 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="es-PE"
-      className={`${oswald.variable} ${nunitoSans.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="es-PE" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Oswald:wght@600;700&display=swap"
+          rel="stylesheet"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-oswald: "Oswald", sans-serif;
+    --font-nunito: "Nunito Sans", sans-serif;
+  }
+
   html {
     scroll-behavior: smooth;
     font-size: 16px;
