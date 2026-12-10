@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito_Sans, Oswald } from "next/font/google";
 import Script from "next/script";
-import { siteConfig } from "@/config/siteConfig";
+import { siteConfig, withBasePath } from "@/config/siteConfig";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -36,10 +36,10 @@ export const metadata: Metadata = {
     "San Juan Bautista Ayacucho",
   ],
   authors: [{ name: siteConfig.brand.name }],
-  manifest: "/manifest.json",
+  manifest: withBasePath("/manifest.json"),
   icons: {
-    icon: "/img/logo-flores.png",
-    apple: "/img/icon-192.png",
+    icon: withBasePath("/img/logo-flores.png"),
+    apple: withBasePath("/img/icon-192.png"),
   },
   openGraph: {
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Donde tu talento florece. Inscripciones abiertas Preuniversitario, Escolar y COAR en Ayacucho. Descuento S/ 50 para exalumnos hasta el 27 de diciembre.",
     images: [
       {
-        url: "/img/ingresantes-2027.webp",
+        url: withBasePath("/img/ingresantes-2027.webp"),
         width: 1200,
         height: 630,
         alt: "Academia Preuniversitaria Flores · Ciclo Verano 2027 Ayacucho",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName}`,
     description:
       "Inscripciones abiertas Ciclo Verano 2027 en Ayacucho · Preuniversitario, Escolar y COAR.",
-    images: ["/img/ingresantes-2027.webp"],
+    images: [withBasePath("/img/ingresantes-2027.webp")],
   },
 };
 

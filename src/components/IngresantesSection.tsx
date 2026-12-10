@@ -11,7 +11,7 @@ import {
   Trophy,
   X,
 } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
+import { siteConfig, withBasePath } from "@/config/siteConfig";
 
 const FILTERS = ["Todos", "UNSCH", "Escolar"] as const;
 
@@ -99,7 +99,7 @@ export function IngresantesSection() {
                 aria-label="Ampliar afiche oficial de ingresantes"
               >
                 <img
-                  src="/img/ingresantes-2027.webp"
+                  src={withBasePath("/img/ingresantes-2027.webp")}
                   alt="Plana de ingresantes Academia Preuniversitaria Flores"
                   loading="lazy"
                   className="w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-[1.02]"

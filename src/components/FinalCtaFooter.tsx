@@ -9,7 +9,7 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
-import { buildWhatsAppUrl, siteConfig } from "@/config/siteConfig";
+import { buildWhatsAppUrl, siteConfig, withBasePath } from "@/config/siteConfig";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 export function FinalCtaFooter() {
@@ -30,7 +30,9 @@ export function FinalCtaFooter() {
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center opacity-25"
-          style={{ backgroundImage: "url('/img/hero-1.webp')" }}
+          style={{
+            backgroundImage: `url('${withBasePath("/img/hero-1.webp")}')`,
+          }}
         />
         <div
           aria-hidden="true"

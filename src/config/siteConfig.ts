@@ -63,6 +63,13 @@ export interface FaqItem {
   answer: string;
 }
 
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith("/")) return path;
+  return `${BASE_PATH}${path}`;
+}
+
 export const siteConfig = {
   brand: {
     name: "Academia Preuniversitaria Flores",
@@ -72,8 +79,8 @@ export const siteConfig = {
     dreaText: "Autorizada por la DREA · R.D.R. N.° 373-2025",
     cycleName: "Ciclo Verano 2027",
     city: "Ayacucho, Perú",
-    logo: "/img/logo-flores.png",
-    logoWebp: "/img/logo-flores.webp",
+    logo: withBasePath("/img/logo-flores.png"),
+    logoWebp: withBasePath("/img/logo-flores.webp"),
   },
 
   // Fechas clave (zona horaria Perú UTC-5)
@@ -106,8 +113,8 @@ export const siteConfig = {
   // Banderas de funcionalidades (Fase 2 lista para activar)
   features: {
     enableHeroVideo: false, // Cambiar a true cuando se suba /video/hero-flores.mp4
-    heroVideoSrc: "/video/hero-flores.mp4",
-    heroVideoPoster: "/img/hero-1.webp",
+    heroVideoSrc: withBasePath("/video/hero-flores.mp4"),
+    heroVideoPoster: withBasePath("/img/hero-1.webp"),
     enableVideoTestimonials: false, // Cambiar a true cuando se agreguen videos testimoniales
     showUrgencyBadge: true, // "¡Vacantes limitadas!" (figura en el afiche oficial)
     showCursorHalo: true,
@@ -116,15 +123,15 @@ export const siteConfig = {
   // Slides del Hero (reemplazables por tus fotos /img/hero-1.jpg, hero-2.jpg, hero-3.jpg)
   heroSlides: [
     {
-      src: "/img/hero-1.webp",
+      src: withBasePath("/img/hero-1.webp"),
       alt: "Ingresantes de Academia Preuniversitaria Flores con polos institucionales",
     },
     {
-      src: "/img/hero-2.webp",
+      src: withBasePath("/img/hero-2.webp"),
       alt: "Plana docente especializada de Academia Preuniversitaria Flores Ayacucho",
     },
     {
-      src: "/img/hero-3.webp",
+      src: withBasePath("/img/hero-3.webp"),
       alt: "Talleres y actividades formativas del Ciclo Verano 2027 en Ayacucho",
     },
   ],
@@ -292,7 +299,7 @@ export const siteConfig = {
       name: "Sede Av. Cusco",
       reference: "Av. Cusco – Frente al Parque Ecológico, Ayacucho",
       group: "preuniversitario",
-      image: "/img/sede-av-cusco.webp",
+      image: withBasePath("/img/sede-av-cusco.webp"),
       mapsQuery: "Av. Cusco frente al Parque Ecologico Ayacucho Peru",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Av.+Cusco+Parque+Ecologico+Ayacucho+Peru",
@@ -303,7 +310,7 @@ export const siteConfig = {
       reference:
         "Jr. Mariano Bellido N.° 119 (Frente a la Municipalidad Distrital de San Juan Bautista)",
       group: "preuniversitario",
-      image: "/img/sede-mariano-bellido.webp",
+      image: withBasePath("/img/sede-mariano-bellido.webp"),
       mapsQuery:
         "Jr. Mariano Bellido 119 San Juan Bautista Ayacucho Peru",
       mapsUrl:
@@ -314,7 +321,7 @@ export const siteConfig = {
       name: "Sede Jr. Sol",
       reference: "Jr. Sol N.° 481 – Frente a Mibanco, Ayacucho",
       group: "preuniversitario",
-      image: "/img/sede-jr-sol.webp",
+      image: withBasePath("/img/sede-jr-sol.webp"),
       mapsQuery: "Jr. Sol 481 Ayacucho Peru",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Jr.+Sol+481+Ayacucho+Peru",
@@ -324,7 +331,7 @@ export const siteConfig = {
       name: "IEP José Abelardo Quiñones",
       reference: "Sede Escolar y COAR · Ayacucho",
       group: "escolar_coar",
-      image: "/img/sede-quinones.webp",
+      image: withBasePath("/img/sede-quinones.webp"),
       mapsQuery: "IEP Jose Abelardo Quinones Ayacucho Peru",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=IEP+Jose+Abelardo+Quinones+Ayacucho+Peru",
@@ -334,7 +341,7 @@ export const siteConfig = {
       name: "IEP San Ramón",
       reference: "Sede Escolar y COAR · Ayacucho",
       group: "escolar_coar",
-      image: "/img/sede-san-ramon.webp",
+      image: withBasePath("/img/sede-san-ramon.webp"),
       mapsQuery: "IEP San Ramon Ayacucho Peru",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=IEP+San+Ramon+Ayacucho+Peru",
@@ -344,7 +351,7 @@ export const siteConfig = {
       name: "IEP Señor de los Milagros",
       reference: "Sede Escolar y COAR · Ayacucho",
       group: "escolar_coar",
-      image: "/img/sede-milagros.webp",
+      image: withBasePath("/img/sede-milagros.webp"),
       mapsQuery: "IEP Senor de los Milagros Ayacucho Peru",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=IEP+Senor+de+los+Milagros+Ayacucho+Peru",
@@ -438,7 +445,7 @@ export const siteConfig = {
       id: "gal-ingresantes",
       title: "Plana de Ingresantes · Primeros Puestos",
       subtitle: "Cachimbos UNSCH y Universidad Científica · Ciclo Verano 2027",
-      image: "/img/ingresantes-2027.webp",
+      image: withBasePath("/img/ingresantes-2027.webp"),
       year: "2027",
       university: "UNSCH",
       category: "ingresantes",
@@ -447,7 +454,7 @@ export const siteConfig = {
       id: "gal-docentes",
       title: "Excelente Plana de 21 Docentes",
       subtitle: "Nivel Preuniversitario · Ciclo UNSCH 2027",
-      image: "/img/docentes-2027.webp",
+      image: withBasePath("/img/docentes-2027.webp"),
       year: "2027",
       university: "UNSCH",
       category: "docentes",
@@ -456,7 +463,7 @@ export const siteConfig = {
       id: "gal-vacacional",
       title: "Ciclo Vacacional y Talleres",
       subtitle: "Ajedrez, fulbito, vóley, natación, oratoria y más",
-      image: "/img/vacacional-2027.webp",
+      image: withBasePath("/img/vacacional-2027.webp"),
       year: "2027",
       university: "Escolar",
       category: "talleres",
@@ -465,7 +472,7 @@ export const siteConfig = {
       id: "gal-escolar",
       title: "Ciclo Escolar Verano 2027",
       subtitle: "Horarios, duración y sedes IEP en Ayacucho",
-      image: "/img/escolar-2027.webp",
+      image: withBasePath("/img/escolar-2027.webp"),
       year: "2027",
       university: "Escolar",
       category: "afiche",

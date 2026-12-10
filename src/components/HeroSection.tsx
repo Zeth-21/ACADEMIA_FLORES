@@ -16,7 +16,7 @@ import {
   Flame,
   Sparkles,
 } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
+import { siteConfig, withBasePath } from "@/config/siteConfig";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 function AnimatedCounter({
@@ -263,7 +263,7 @@ export function HeroSection() {
 
               <div className="relative overflow-hidden rounded-xl">
                 <img
-                  src="/img/ingresantes-2027.webp"
+                  src={withBasePath("/img/ingresantes-2027.webp")}
                   alt="Afiche oficial de ingresantes Academia Preuniversitaria Flores Verano 2027"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
