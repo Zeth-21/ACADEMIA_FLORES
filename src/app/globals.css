@@ -170,10 +170,16 @@
 
 @keyframes santa-step {
   0%, 100% {
-    transform: translateY(0px) rotate(-2deg);
+    transform: translateY(0px) rotate(-4deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(1deg);
   }
   50% {
-    transform: translateY(-9px) rotate(3deg);
+    transform: translateY(0px) rotate(4deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(-1deg);
   }
 }
 

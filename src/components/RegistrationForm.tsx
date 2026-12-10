@@ -1177,8 +1177,9 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                         3. Datos del Padre, Madre o Apoderado
                       </h3>
                       <p className="text-sm text-tinta-secundaria dark:text-crema/80">
-                        Estos datos son fundamentales para enviar reportes de
-                        notas en línea, asistencia y coordinaciones por WhatsApp.
+                        Estos datos permiten registrar al apoderado para
+                        coordinaciones y consultar notas, asistencia y avance
+                        directamente en nuestro Sistema Académico.
                       </p>
 
                       <div>

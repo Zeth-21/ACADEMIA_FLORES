@@ -150,7 +150,7 @@ export function WalkingSanta() {
   };
 
   return (
-    <div className="pointer-events-none fixed bottom-1 left-0 right-0 z-30 overflow-hidden h-28">
+    <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 overflow-hidden h-36">
       <div className="santa-stroll-track pointer-events-auto inline-flex items-end">
         <button
           type="button"
@@ -172,8 +172,8 @@ export function WalkingSanta() {
           </AnimatePresence>
           <img
             src={withBasePath("/img/navidad-papanoel.webp")}
-            alt="Papá Noel caminando en Academia Flores"
-            className="santa-stroll-bob h-16 w-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-110 sm:h-20"
+            alt="Papá Noel completo caminando en Academia Flores"
+            className="santa-stroll-bob h-24 w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-110 sm:h-28"
           />
         </button>
       </div>

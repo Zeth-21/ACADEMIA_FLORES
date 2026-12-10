@@ -79,7 +79,7 @@ export const siteConfig = {
     dreaText: "Autorizada por la DREA · R.D.R. N.° 373-2025",
     cycleName: "Ciclo Verano 2027",
     city: "Ayacucho, Perú",
-    logo: withBasePath("/img/logo-flores.png"),
+    logo: withBasePath("/img/logo-flores.webp"),
     logoWebp: withBasePath("/img/logo-flores.webp"),
   },
 
@@ -183,8 +183,8 @@ export const siteConfig = {
       highlights: [
         "Duración de 12 semanas intensivas",
         "Descuento de S/ 50 para exalumnos Flores hasta el 27 de diciembre (S/ 450)",
-        "Acceso al Sistema Académico para seguimiento de notas y material",
-        "Simulacros semanales tipo examen de admisión UNSCH y reporte al apoderado",
+        "Acceso al Sistema Académico para consultar notas, asistencia y material",
+        "Simulacros semanales tipo examen de admisión UNSCH con seguimiento continuo",
       ],
       formNote:
         "Referencia Ciclo Verano 2027 – Preuniversitario: Duración de 12 semanas | Inversión: S/ 500.00 (Descuento de S/ 50.00 para exalumnos Flores hasta el 27 de diciembre). Incluye acceso al Sistema Académico.",
@@ -211,8 +211,8 @@ export const siteConfig = {
       highlights: [
         "Duración de 8 semanas (del 04 de enero al 19 de febrero)",
         "Descuento de S/ 50 para exalumnos Flores hasta el 27 de diciembre (S/ 350)",
-        "Acceso al Sistema Académico para estudiantes y apoderados",
-        "Reforzamiento y adelanto en Matemática, Ciencias, Comunicación y reporte por WhatsApp",
+        "Acceso al Sistema Académico para estudiantes y padres de familia",
+        "Reforzamiento y adelanto en Matemática, Ciencias y Comunicación con seguimiento en el sistema",
       ],
       formNote:
         "Referencia Ciclo Verano 2027 – Escolar (3.°, 4.° y 5.° de secundaria): Enfocado en reforzamiento y adelanto escolar. Duración de 8 semanas | Inversión: S/ 400.00 (Descuento de S/ 50.00 para exalumnos hasta el 27 de diciembre). Incluye acceso al Sistema Académico.",
@@ -239,8 +239,8 @@ export const siteConfig = {
       highlights: [
         "Evaluaciones adaptadas a las competencias del proceso único de admisión COAR",
         "Descuento de S/ 50 para exalumnos Flores hasta el 27 de diciembre (S/ 300)",
-        "Acceso al Sistema Académico con seguimiento continuo",
-        "Razonamiento lógico-matemático, comprensión lectora y reportes al apoderado",
+        "Acceso al Sistema Académico con consulta de notas y asistencia para padres",
+        "Razonamiento lógico-matemático, comprensión lectora y acompañamiento cercano",
       ],
       formNote:
         "Programa COAR: Dirigido a estudiantes de alto rendimiento que postulan al Colegio de Alto Rendimiento, con evaluaciones adaptadas a las competencias COAR. Duración de 8 semanas | Inversión: S/ 350.00 (Descuento de S/ 50.00 para exalumnos hasta el 27 de diciembre). Incluye acceso al Sistema Académico.",
@@ -269,9 +269,9 @@ export const siteConfig = {
     },
     {
       icon: "message-square-heart",
-      title: "Reportes al apoderado por WhatsApp",
+      title: "Seguimiento para padres en el sistema",
       description:
-        "Los padres reciben reportes oportunos de notas en línea, asistencia y coordinaciones para un acompañamiento transparente.",
+        "Los padres y apoderados pueden consultar en cualquier momento las notas, asistencia y avance académico de sus hijos directamente desde nuestro Sistema Académico.",
     },
     {
       icon: "users",
@@ -513,7 +513,7 @@ export const siteConfig = {
     {
       question: "¿Qué incluye la inscripción?",
       answer:
-        "Incluye clases presenciales con nuestra plana docente especializada, material de estudio, simulacros y evaluaciones periódicas, acceso al Sistema Académico en todos los programas y reportes continuos de notas y asistencia al WhatsApp del apoderado.",
+        "Incluye clases presenciales con nuestra plana docente especializada, material de estudio, simulacros y evaluaciones periódicas, y acceso al Sistema Académico en todos los programas para que estudiantes y padres consulten notas, asistencia y avance en línea.",
     },
     {
       question: "¿Qué requisitos se necesitan para el programa COAR?",

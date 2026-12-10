@@ -62,8 +62,9 @@ export default function PrivacidadPage() {
                   Habilitar el acceso del estudiante a nuestro Sistema Académico.
                 </li>
                 <li>
-                  Enviar reportes académicos de notas en línea, asistencia y
-                  coordinaciones al WhatsApp o teléfono del padre, madre o apoderado.
+                  Permitir a los padres o apoderados el seguimiento de notas,
+                  asistencia y avance académico directamente en nuestro Sistema
+                  Académico, así como coordinaciones administrativas.
                 </li>
                 <li>
                   Validar la condición de exalumno para la aplicación de descuentos
