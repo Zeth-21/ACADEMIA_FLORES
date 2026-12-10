@@ -72,42 +72,48 @@ function ProgramCard({
         className="tape-red -top-2.5 left-1/2 -translate-x-1/2 -rotate-2"
       />
 
-      {/* Cabecera con nieve acumulada */}
-      <div className={`relative overflow-hidden rounded-t-[14px] p-6 pt-8 ${headerBg}`}>
+      {/* Cabecera con nieve acumulada y altura uniforme */}
+      <div
+        className={`relative flex flex-col justify-between overflow-hidden rounded-t-[14px] p-6 pt-8 md:min-h-[285px] ${headerBg}`}
+      >
         <SnowCapEdge className="absolute left-0 top-0 opacity-90" />
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-dorado px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-tinta">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          {program.badge}
-        </span>
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-dorado px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-tinta">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            {program.badge}
+          </span>
 
-        <h3 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide sm:text-[28px]">
-          {program.name}
-        </h3>
-        <p className="mt-1 text-sm text-crema/90">{program.targetAudience}</p>
-
-        {/* Precio y duración */}
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-2 border-t border-crema/20 pt-4">
-          <div>
-            <span className="block text-xs font-bold uppercase tracking-wider text-dorado-soft">
-              Inversión
-            </span>
-            <span className="font-display text-4xl font-bold text-dorado">
-              {program.priceLabel}
-            </span>
-          </div>
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1.5 text-xs font-bold text-crema">
-            <Clock className="h-3.5 w-3.5 text-dorado" aria-hidden="true" />
-            {program.duration}
-          </div>
+          <h3 className="mt-3 font-display text-2xl font-bold uppercase tracking-wide sm:text-[28px]">
+            {program.name}
+          </h3>
+          <p className="mt-1 text-sm text-crema/90">{program.targetAudience}</p>
         </div>
 
-        {program.alumniDiscount > 0 && (
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-rojo-afiche px-3 py-1.5 text-xs font-extrabold text-crema ring-1 ring-dorado/60">
-            <Tag className="h-3.5 w-3.5 text-dorado" aria-hidden="true" />
-            Exalumnos: S/ {(program.price ?? 500) - program.alumniDiscount} hasta
-            el {siteConfig.dates.alumniDiscountDeadlineLabel}
+        {/* Precio y duración */}
+        <div className="mt-5">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-t border-crema/20 pt-4">
+            <div>
+              <span className="block text-xs font-bold uppercase tracking-wider text-dorado-soft">
+                Inversión
+              </span>
+              <span className="font-display text-4xl font-bold text-dorado">
+                {program.priceLabel}
+              </span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1.5 text-xs font-bold text-crema">
+              <Clock className="h-3.5 w-3.5 text-dorado" aria-hidden="true" />
+              {program.duration}
+            </div>
           </div>
-        )}
+
+          {program.alumniDiscount > 0 && (
+            <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-rojo-afiche px-3 py-1.5 text-xs font-extrabold text-crema ring-1 ring-dorado/60">
+              <Tag className="h-3.5 w-3.5 text-dorado" aria-hidden="true" />
+              Exalumnos: S/ {(program.price ?? 500) - program.alumniDiscount} hasta
+              el {siteConfig.dates.alumniDiscountDeadlineLabel}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Cuerpo */}
@@ -151,7 +157,7 @@ function ProgramCard({
           ))}
         </ul>
 
-        <div className="mt-6 pt-4">
+        <div className="mt-auto pt-6">
           <button
             type="button"
             onClick={() => onSelectProgram(program.id)}
