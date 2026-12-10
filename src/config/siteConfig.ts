@@ -101,6 +101,7 @@ export const siteConfig = {
     whatsappDisplayPrimary: "926 030 085",
     whatsappDisplaySecondary: "910 331 906",
     yapeHolder: "Guzman Benigno Flores Pure",
+    yapeQr: withBasePath("/img/yape-qr.webp"),
     email: "[COMPLETAR: correo@academiaflores.edu.pe]",
     officeHours: "Lunes a sábado · 8:00 a. m. a 6:00 p. m.",
     social: {

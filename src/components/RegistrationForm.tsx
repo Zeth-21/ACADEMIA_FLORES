@@ -17,10 +17,12 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  Copy,
   GraduationCap,
   Info,
   Loader2,
   MessageCircle,
+  QrCode,
   RotateCcw,
   Save,
   ShieldCheck,
@@ -205,6 +207,7 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
   const [draftRestored, setDraftRestored] = useState(false);
   const [summaryOpenMobile, setSummaryOpenMobile] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedYape, setCopiedYape] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<{
     result: SubmitResult;
@@ -385,6 +388,18 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
     reset();
     setDraftRestored(false);
     setStep(1);
+  };
+
+  const handleCopyYape = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        siteConfig.contact.whatsappDisplayPrimary.replace(/\s+/g, "")
+      );
+      setCopiedYape(true);
+      setTimeout(() => setCopiedYape(false), 2200);
+    } catch {
+      // ignore clipboard errors
+    }
   };
 
   const onSubmit = async (values: FormValues) => {
@@ -1304,6 +1319,82 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                         </dl>
                       </div>
 
+                      {/* Bloque estético y sutil de pago por Yape */}
+                      <div className="overflow-hidden rounded-2xl border border-[#742284]/25 bg-gradient-to-br from-[#742284]/[0.06] via-white to-dorado/[0.08] p-4 shadow-sm dark:border-[#a855f7]/30 dark:from-[#742284]/25 dark:via-guinda-deep/90 dark:to-guinda-dark">
+                        <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+                          {/* QR Yape enmarcado y escaneable */}
+                          <div className="shrink-0 rounded-2xl bg-[#742284] p-2 shadow-md ring-2 ring-[#742284]/20">
+                            <img
+                              src={siteConfig.contact.yapeQr}
+                              alt={`QR oficial de Yape a nombre de ${siteConfig.contact.yapeHolder}`}
+                              loading="lazy"
+                              className="h-44 w-36 rounded-xl object-cover sm:h-44 sm:w-36"
+                            />
+                          </div>
+
+                          {/* Detalles sutiles e instrucción de comprobante */}
+                          <div className="flex-1 text-center sm:text-left">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#742284]/12 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#742284] dark:bg-[#a855f7]/25 dark:text-[#e9d5ff]">
+                              <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
+                              Pago rápido con Yape (opcional ahora)
+                            </span>
+
+                            <h4 className="mt-2 font-display text-lg font-bold uppercase text-guinda dark:text-crema">
+                              Inversión estimada:{" "}
+                              <span className="text-[#742284] dark:text-dorado">
+                                {investment.label}
+                              </span>
+                            </h4>
+
+                            <p className="mt-1 text-xs leading-relaxed text-tinta-secundaria dark:text-crema/80">
+                              Titular:{" "}
+                              <strong className="text-tinta dark:text-crema">
+                                {siteConfig.contact.yapeHolder}
+                              </strong>
+                            </p>
+
+                            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                              <span className="inline-flex items-center rounded-lg border border-[#742284]/25 bg-white px-3 py-1.5 font-mono text-sm font-extrabold tracking-wide text-[#742284] dark:border-[#a855f7]/35 dark:bg-guinda-deep dark:text-dorado">
+                                {siteConfig.contact.whatsappDisplayPrimary}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={handleCopyYape}
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-[#742284] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#5f1a6d]"
+                              >
+                                {copiedYape ? (
+                                  <>
+                                    <Check className="h-3.5 w-3.5" />
+                                    ¡Copiado!
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="h-3.5 w-3.5" />
+                                    Copiar número
+                                  </>
+                                )}
+                              </button>
+                            </div>
+
+                            <p className="mt-3 flex items-start justify-center gap-2 rounded-xl bg-guinda/5 p-2.5 text-xs leading-snug text-tinta/90 dark:bg-guinda-deep/70 dark:text-crema/85 sm:justify-start">
+                              <MessageCircle
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[#25D366]"
+                                aria-hidden="true"
+                              />
+                              <span>
+                                Una vez realizado el yapeo,{" "}
+                                <strong>
+                                  envía la captura del comprobante al WhatsApp{" "}
+                                  {siteConfig.contact.whatsappDisplayPrimary}
+                                </strong>{" "}
+                                junto con tu código de inscripción para validar
+                                tu matrícula.
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
                       {/* 3 Checkboxes obligatorios */}
                       <div className="space-y-3.5">
                         <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-guinda/15 bg-white p-3.5 dark:border-dorado/20 dark:bg-guinda-deep/70">
@@ -1599,14 +1690,14 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
 
                 <a
                   href={buildWhatsAppUrl(
-                    `Hola Academia Flores, acabo de inscribirme al ${siteConfig.brand.cycleName}.\n• Código: ${successData.result.codigoInscripcion}\n• Estudiante: ${successData.payload.nombresCompletos}\n• Programa: ${successData.payload.programaNombre}\n• Sede: ${successData.payload.sedePreferencia}\nDeseo confirmar mi matrícula.`
+                    `Hola Academia Flores, acabo de inscribirme al ${siteConfig.brand.cycleName}.\n• Código: ${successData.result.codigoInscripcion}\n• Estudiante: ${successData.payload.nombresCompletos}\n• Programa: ${successData.payload.programaNombre}\n• Sede: ${successData.payload.sedePreferencia}\n• Inversión: ${successData.payload.precioCalculado}\nAdjunto mi comprobante de pago por Yape para confirmar mi matrícula.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold w-full"
                 >
                   <MessageCircle className="h-5 w-5" />
-                  Confirmar por WhatsApp
+                  Enviar comprobante por WhatsApp
                 </a>
 
                 <button
