@@ -1,0 +1,24 @@
+{
+  "name": "Academia Preuniversitaria Flores · Verano 2027",
+  "short_name": "Academia Flores",
+  "description": "Donde tu talento florece. Inscripciones Ciclo Verano 2027 en Ayacucho: Preuniversitario, Escolar y COAR.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFAF0",
+  "theme_color": "#612132",
+  "lang": "es-PE",
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

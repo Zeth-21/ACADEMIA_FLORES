@@ -1,0 +1,153 @@
+import type { Metadata, Viewport } from "next";
+import { Nunito_Sans, Oswald } from "next/font/google";
+import Script from "next/script";
+import { siteConfig } from "@/config/siteConfig";
+import "./globals.css";
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-oswald",
+  display: "swap",
+});
+
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "800"],
+  variable: "--font-nunito",
+  display: "swap",
+});
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://academiaflores.edu.pe";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName} | Ayacucho`,
+  description:
+    "Inscríbete al Ciclo Verano 2027 en Academia Preuniversitaria Flores (Ayacucho). Programas Preuniversitario UNSCH, Escolar Preuniversitario y COAR. Autorizada por la DREA R.D.R. N.° 373-2025. Donde tu talento florece.",
+  keywords: [
+    "Academia Preuniversitaria Flores",
+    "Academia Ayacucho",
+    "Ciclo Verano 2027 Ayacucho",
+    "Preparación UNSCH",
+    "Academia Escolar Ayacucho",
+    "Preparación COAR Ayacucho",
+    "San Juan Bautista Ayacucho",
+  ],
+  authors: [{ name: siteConfig.brand.name }],
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/img/logo-flores.png",
+    apple: "/img/icon-192.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_PE",
+    url: siteUrl,
+    siteName: siteConfig.brand.name,
+    title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName}`,
+    description:
+      "Donde tu talento florece. Inscripciones abiertas Preuniversitario, Escolar y COAR en Ayacucho. Descuento S/ 50 para exalumnos hasta el 27 de diciembre.",
+    images: [
+      {
+        url: "/img/ingresantes-2027.webp",
+        width: 1200,
+        height: 630,
+        alt: "Academia Preuniversitaria Flores · Ciclo Verano 2027 Ayacucho",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName}`,
+    description:
+      "Inscripciones abiertas Ciclo Verano 2027 en Ayacucho · Preuniversitario, Escolar y COAR.",
+    images: ["/img/ingresantes-2027.webp"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#612132" },
+    { media: "(prefers-color-scheme: dark)", color: "#3D1220" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["EducationalOrganization", "LocalBusiness"],
+    name: siteConfig.brand.name,
+    slogan: siteConfig.brand.slogan,
+    url: siteUrl,
+    logo: `${siteUrl}${siteConfig.brand.logo}`,
+    image: `${siteUrl}/img/ingresantes-2027.webp`,
+    telephone: `+${siteConfig.contact.whatsappPrimary}`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Jr. Mariano Bellido N.° 119, San Juan Bautista",
+      addressLocality: "Ayacucho",
+      addressRegion: "Ayacucho",
+      addressCountry: "PE",
+    },
+    areaServed: "Ayacucho, Perú",
+    department: siteConfig.sedes.map((s) => ({
+      "@type": "Place",
+      name: s.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: s.reference,
+        addressLocality: "Ayacucho",
+        addressCountry: "PE",
+      },
+    })),
+  };
+
+  return (
+    <html
+      lang="es-PE"
+      className={`${oswald.variable} ${nunitoSans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="font-sans overflow-x-hidden">
+        {children}
+
+        {/* Google Analytics 4 (se activa automáticamente al definir NEXT_PUBLIC_GA4_ID) */}
+        {ga4Id && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${ga4Id}');`}
+            </Script>
+          </>
+        )}
+
+        {/* Meta Pixel (se activa automáticamente al definir NEXT_PUBLIC_META_PIXEL_ID) */}
+        {metaPixelId && (
+          <Script id="meta-pixel-init" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '${metaPixelId}'); fbq('track', 'PageView');`}
+          </Script>
+        )}
+      </body>
+    </html>
+  );
+}

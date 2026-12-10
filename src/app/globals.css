@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-crema text-tinta antialiased selection:bg-dorado selection:text-tinta;
+    background-image:
+      radial-gradient(rgba(97, 33, 50, 0.035) 1px, transparent 0),
+      linear-gradient(180deg, #fffaf0 0%, #fbf3e4 100%);
+    background-size: 24px 24px, 100% 100%;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      @apply bg-guinda-deep text-crema;
+      background-image:
+        radial-gradient(rgba(252, 200, 3, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #280b14 0%, #3d1220 100%);
+    }
+  }
+
+  /* Foco visible accesible en dorado */
+  :focus-visible {
+    outline: 3px solid #fcc803;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Botón píldora dorado con sombra inferior sólida que se hunde al presionar */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-dorado px-6 py-3.5 font-display text-base font-bold uppercase tracking-wide text-tinta shadow-pill-gold transition-all duration-150 hover:bg-dorado-soft hover:-translate-y-0.5 active:translate-y-1 active:shadow-pill-gold-active focus-visible:outline-dorado min-h-[46px];
+  }
+
+  .btn-guinda {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-guinda px-6 py-3.5 font-display text-base font-bold uppercase tracking-wide text-crema shadow-pill-guinda transition-all duration-150 hover:bg-guinda-light hover:-translate-y-0.5 active:translate-y-1 active:shadow-none min-h-[46px];
+  }
+
+  .btn-outline-cream {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-crema/90 bg-guinda-dark/40 px-6 py-3.5 font-display text-base font-bold uppercase tracking-wide text-crema backdrop-blur-sm transition-all duration-150 hover:bg-crema hover:text-guinda min-h-[46px];
+  }
+
+  /* Tarjeta neo-brutalista suave estilo afiche */
+  .card-poster {
+    @apply relative rounded-2xl border-2 border-guinda/20 bg-crema-papel shadow-brutal-gold transition-transform duration-200 dark:border-dorado/30 dark:bg-guinda-dark;
+  }
+
+  /* Textura sutil tipo papel de periódico */
+  .paper-texture {
+    background-color: #fbf3e4;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(97, 33, 50, 0.025) 0px,
+        rgba(97, 33, 50, 0.025) 1px,
+        transparent 1px,
+        transparent 22px
+      ),
+      radial-gradient(rgba(97, 33, 50, 0.04) 0.75px, transparent 0.75px);
+    background-size: 100% 22px, 16px 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .paper-texture {
+      background-color: #3d1220;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(252, 200, 3, 0.03) 0px,
+          rgba(252, 200, 3, 0.03) 1px,
+          transparent 1px,
+          transparent 22px
+        );
+    }
+  }
+
+  /* Cinta adhesiva roja en esquinas estilo afiche */
+  .tape-red {
+    position: absolute;
+    width: 78px;
+    height: 22px;
+    background: rgba(181, 18, 27, 0.85);
+    box-shadow: 0 2px 6px rgba(36, 18, 22, 0.25);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Inputs accesibles >= 16px (evita zoom en iOS) y >= 44px altura táctil */
+  .form-input {
+    @apply w-full min-h-[46px] rounded-xl border-2 border-guinda/20 bg-white px-4 py-2.5 text-[16px] text-tinta placeholder:text-tinta-secundaria/70 transition-colors focus:border-guinda focus:outline-none focus:ring-2 focus:ring-dorado/60 dark:border-dorado/25 dark:bg-guinda-deep/90 dark:text-crema dark:placeholder:text-crema/50;
+  }
+
+  .form-label {
+    @apply mb-1.5 block text-sm font-bold text-tinta dark:text-crema;
+  }
+
+  .form-error {
+    @apply mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-rojo-afiche dark:text-dorado-soft;
+  }
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
