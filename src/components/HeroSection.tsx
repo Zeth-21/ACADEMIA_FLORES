@@ -17,7 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { siteConfig, withBasePath } from "@/config/siteConfig";
-import { ReindeerAccent, SantaHat } from "./ChristmasDecor";
+import { ReindeerAccent, SantaHat, SnowCapEdge } from "./ChristmasDecor";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 function AnimatedCounter({
@@ -35,28 +35,33 @@ function AnimatedCounter({
 
   useEffect(() => {
     if (!inView || value === null) return;
-    let start = 0;
-    const duration = 1200;
-    const startTime = performance.now();
+    let rafId = 0;
+    const duration = value >= 50 ? 2800 : 1800;
 
-    const step = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      start = Math.round(eased * value);
-      setDisplay(start);
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
+    const timeoutId = window.setTimeout(() => {
+      const startTime = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 2.5);
+        setDisplay(Math.round(eased * value));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        }
+      };
+      rafId = requestAnimationFrame(step);
+    }, 250);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      cancelAnimationFrame(rafId);
     };
-
-    requestAnimationFrame(step);
   }, [inView, value]);
 
   if (value === null) {
     return (
       <span
         ref={ref}
-        className="font-display text-lg font-bold tracking-tight text-dorado sm:text-xl"
+        className="font-display text-xl font-bold tracking-tight text-dorado sm:text-2xl"
       >
         {placeholder}
       </span>
@@ -66,7 +71,7 @@ function AnimatedCounter({
   return (
     <span
       ref={ref}
-      className="font-display text-3xl font-bold tracking-tight text-dorado sm:text-4xl"
+      className="font-display text-4xl font-bold tracking-tight text-dorado drop-shadow-[0_2px_8px_rgba(252,200,3,0.35)] sm:text-5xl lg:text-[54px]"
     >
       {display}
       {suffix}
@@ -302,24 +307,33 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Contadores animados */}
+        {/* Contadores animados más grandes con temática navideña */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.36 }}
-          className="mt-12 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4"
         >
           {siteConfig.heroStats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-dorado/30 bg-guinda-dark/75 p-4 text-center backdrop-blur-sm sm:p-5"
+              className="group relative flex min-h-[140px] flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dorado/45 bg-gradient-to-b from-guinda-dark/90 to-guinda-deep/90 px-5 py-7 pt-9 text-center shadow-lg backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-dorado hover:shadow-brutal-gold-sm sm:min-h-[164px] sm:px-6 sm:py-8 sm:pt-10"
             >
+              {/* Borde de nieve acumulada */}
+              <SnowCapEdge className="absolute left-0 top-0 opacity-95" />
+
+              {/* Brillo navideño sutil en la base */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 bottom-0 h-1 rounded-t-full bg-gradient-to-r from-rojo-afiche via-dorado to-rojo-afiche opacity-80"
+              />
+
               <AnimatedCounter
                 value={stat.value}
                 suffix={stat.suffix}
                 placeholder={stat.placeholder}
               />
-              <p className="mt-1 text-xs font-semibold text-crema/85 sm:text-sm">
+              <p className="mt-2 text-sm font-bold leading-snug text-crema/95 sm:text-base">
                 {stat.label}
               </p>
             </div>
