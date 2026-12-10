@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Map, MapPin } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
+import { siteConfig, withBasePath } from "@/config/siteConfig";
+import { PeekingGrinch } from "./ChristmasDecor";
 
 export function SedesSection() {
   const [activeTab, setActiveTab] = useState<
@@ -16,8 +17,24 @@ export function SedesSection() {
   return (
     <section
       id="sedes"
-      className="relative py-16 sm:py-24 bg-crema-papel/60 dark:bg-guinda-dark/40"
+      className="relative overflow-hidden py-16 sm:py-24 bg-crema-papel/60 dark:bg-guinda-dark/40"
     >
+      {/* Adornos navideños colgantes y laterales */}
+      <img
+        src={withBasePath("/img/navidad-esferas.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="ornament-sway pointer-events-none absolute -top-2 left-3 hidden w-24 opacity-85 drop-shadow-md xl:block"
+      />
+      <div className="pointer-events-auto absolute top-6 right-4 z-10 hidden xl:block">
+        <PeekingGrinch
+          side="right"
+          caption="¡Ubica tu sede más cercana!"
+          clickCaption="¡Tenemos 6 sedes listas en Ayacucho!"
+        />
+      </div>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-block rounded-full bg-guinda px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-dorado">

@@ -21,6 +21,7 @@ import {
   GraduationCap,
   Info,
   Loader2,
+  Maximize2,
   MessageCircle,
   QrCode,
   RotateCcw,
@@ -36,6 +37,7 @@ import {
   calculateInvestment,
   ProgramId,
   siteConfig,
+  withBasePath,
 } from "@/config/siteConfig";
 import {
   InscripcionPayload,
@@ -43,7 +45,7 @@ import {
   SubmitResult,
 } from "@/lib/submitInscripcion";
 import { getStoredLeadSource, trackLeadConversion } from "@/lib/analytics";
-import { SantaHat, SnowCapEdge } from "./ChristmasDecor";
+import { PeekingGrinch, SantaHat, SnowCapEdge } from "./ChristmasDecor";
 
 const DRAFT_KEY = "flores_inscripcion_borrador_v1";
 
@@ -209,6 +211,7 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
   const [summaryOpenMobile, setSummaryOpenMobile] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copiedYape, setCopiedYape] = useState(false);
+  const [qrZoom, setQrZoom] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successData, setSuccessData] = useState<{
     result: SubmitResult;
@@ -482,24 +485,48 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
   };
 
   return (
-    <section id="inscripcion" className="relative py-16 sm:py-24">
+    <section id="inscripcion" className="relative overflow-hidden py-16 sm:py-24">
+      {/* Adornos navideños laterales */}
+      <img
+        src={withBasePath("/img/navidad-corona.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute top-10 left-3 hidden w-24 opacity-85 drop-shadow-md 2xl:block"
+      />
+      <img
+        src={withBasePath("/img/navidad-regalo.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute bottom-16 right-4 hidden w-24 opacity-85 drop-shadow-md 2xl:block"
+      />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Cabecera de sección */}
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-guinda px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-dorado">
-            <GraduationCap className="h-4 w-4" aria-hidden="true" />
-            Inscripción en línea · {siteConfig.brand.cycleName}
+        {/* Cabecera de sección con El Grinch interactivo */}
+        <div className="mx-auto flex max-w-4xl flex-col items-center justify-center gap-4 text-center md:flex-row">
+          <div className="text-center md:text-left">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-guinda px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-dorado">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+              Inscripción en línea · {siteConfig.brand.cycleName}
+            </div>
+            <h2
+              className="font-display font-bold uppercase tracking-tight text-guinda dark:text-crema"
+              style={{ fontSize: "clamp(32px, 4.5vw, 48px)" }}
+            >
+              Formulario Inteligente de Inscripción
+            </h2>
+            <p className="mt-2 text-base text-tinta-secundaria dark:text-crema/80 sm:text-lg">
+              Elige tu programa y completa los 4 pasos. Tu progreso se guarda
+              automáticamente para que no pierdas ningún dato.
+            </p>
           </div>
-          <h2
-            className="font-display font-bold uppercase tracking-tight text-guinda dark:text-crema"
-            style={{ fontSize: "clamp(32px, 4.5vw, 48px)" }}
-          >
-            Formulario Inteligente de Inscripción
-          </h2>
-          <p className="mt-2 text-base text-tinta-secundaria dark:text-crema/80 sm:text-lg">
-            Elige tu programa y completa los 4 pasos. Tu progreso se guarda
-            automáticamente para que no pierdas ningún dato.
-          </p>
+          <PeekingGrinch
+            side="right"
+            caption="¡Marca si eres exalumno y ahorra S/ 50!"
+            clickCaption="¡Jo, jo! El descuento aplica en los 3 programas hasta el 27/12."
+            className="shrink-0"
+          />
         </div>
 
         {/* PASO 0: Selector visual de programa (3 tarjetas grandes tipo radio) */}
@@ -1323,15 +1350,24 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                       {/* Bloque estético y sutil de pago por Yape */}
                       <div className="overflow-hidden rounded-2xl border border-[#742284]/25 bg-gradient-to-br from-[#742284]/[0.06] via-white to-dorado/[0.08] p-4 shadow-sm dark:border-[#a855f7]/30 dark:from-[#742284]/25 dark:via-guinda-deep/90 dark:to-guinda-dark">
                         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
-                          {/* QR Yape enmarcado y escaneable */}
-                          <div className="shrink-0 rounded-2xl bg-[#742284] p-2 shadow-md ring-2 ring-[#742284]/20">
+                          {/* QR Yape enmarcado, escaneable y expandible al hacer clic */}
+                          <button
+                            type="button"
+                            onClick={() => setQrZoom(true)}
+                            aria-label="Ampliar código QR de Yape a tamaño completo"
+                            className="group relative shrink-0 overflow-hidden rounded-2xl bg-[#742284] p-2 shadow-md ring-2 ring-[#742284]/25 transition hover:scale-105 hover:ring-dorado"
+                          >
                             <img
                               src={siteConfig.contact.yapeQr}
                               alt={`QR oficial de Yape a nombre de ${siteConfig.contact.yapeHolder}`}
                               loading="lazy"
-                              className="h-44 w-36 rounded-xl object-cover sm:h-44 sm:w-36"
+                              className="h-44 w-36 rounded-xl object-cover sm:h-48 sm:w-40"
                             />
-                          </div>
+                            <span className="absolute inset-x-2 bottom-2 inline-flex items-center justify-center gap-1 rounded-full bg-guinda-deep/90 px-2.5 py-1 text-[11px] font-extrabold text-dorado backdrop-blur-sm transition group-hover:bg-dorado group-hover:text-tinta">
+                              <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                              Toca para ampliar
+                            </span>
+                          </button>
 
                           {/* Detalles sutiles e instrucción de comprobante */}
                           <div className="flex-1 text-center sm:text-left">
@@ -1611,6 +1647,77 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
           </aside>
         </div>
       </div>
+
+      {/* Lightbox para ampliar el QR de Yape */}
+      <AnimatePresence>
+        {qrZoom && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Código QR de Yape en tamaño completo"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setQrZoom(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md overflow-hidden rounded-3xl border-4 border-dorado bg-[#742284] p-4 text-center text-white shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setQrZoom(false)}
+                aria-label="Cerrar código QR"
+                className="absolute right-3 top-3 rounded-full bg-black/35 p-2 text-white hover:bg-black/55"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <p className="font-display text-xl font-bold uppercase text-dorado">
+                Yape · {selectedProgram.shortName} ({investment.label})
+              </p>
+              <p className="mb-3 text-xs text-white/90">
+                Envía tu comprobante al WhatsApp{" "}
+                <strong>{siteConfig.contact.whatsappDisplayPrimary}</strong>
+              </p>
+              <img
+                src={siteConfig.contact.yapeQr}
+                alt={`QR Yape tamaño completo - ${siteConfig.contact.yapeHolder}`}
+                className="mx-auto max-h-[68vh] w-auto rounded-2xl shadow-xl"
+              />
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleCopyYape}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-dorado px-5 py-2 text-xs font-extrabold uppercase text-tinta shadow hover:bg-dorado-soft"
+                >
+                  {copiedYape ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      ¡Copiado!
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" />
+                      Copiar {siteConfig.contact.whatsappDisplayPrimary}
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQrZoom(false)}
+                  className="rounded-full border border-white/40 px-4 py-2 text-xs font-bold text-white hover:bg-white/10"
+                >
+                  Cerrar
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* MODAL DE ÉXITO CON CÓDIGO ÚNICO Y CONFIRMACIÓN POR WHATSAPP */}
       <AnimatePresence>

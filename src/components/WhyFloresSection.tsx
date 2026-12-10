@@ -9,7 +9,8 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
+import { siteConfig, withBasePath } from "@/config/siteConfig";
+import { ChristmasLightsGarland } from "./ChristmasDecor";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -27,13 +28,40 @@ export function WhyFloresSection() {
       id="beneficios"
       className="relative bg-guinda text-crema overflow-hidden"
     >
+      {/* Fondo ambiental de árboles de Navidad con overlay guinda */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cover bg-bottom opacity-20"
+        style={{
+          backgroundImage: `url('${withBasePath("/img/navidad-fondo-arboles.webp")}')`,
+        }}
+      />
+
+      {/* Adornos navideños a los costados */}
+      <img
+        src={withBasePath("/img/navidad-estrella.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute top-24 left-4 z-10 hidden w-20 opacity-85 drop-shadow-lg 2xl:block"
+      />
+      <img
+        src={withBasePath("/img/navidad-baston.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute bottom-20 right-5 z-10 hidden w-20 opacity-85 drop-shadow-lg 2xl:block"
+      />
+
       <TornPaperEdge
         flip
         fillClass="fill-crema dark:fill-guinda-deep"
-        className="-mt-px"
+        className="relative z-10 -mt-px"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <ChristmasLightsGarland className="relative z-10" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-block rounded-full bg-dorado px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-tinta">
             Nuestra metodología

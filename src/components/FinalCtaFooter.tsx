@@ -34,14 +34,30 @@ export function FinalCtaFooter() {
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center opacity-25"
+          className="absolute inset-0 bg-cover bg-bottom opacity-35"
           style={{
-            backgroundImage: `url('${withBasePath("/img/hero-1.webp")}')`,
+            backgroundImage: `url('${withBasePath("/img/navidad-fondo-arboles.webp")}')`,
           }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-brand-gradient opacity-90"
+          className="absolute inset-0 bg-brand-gradient opacity-85"
+        />
+
+        {/* Adornos navideños laterales en el CTA Final */}
+        <img
+          src={withBasePath("/img/navidad-arbol.webp")}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute bottom-6 left-4 z-10 hidden w-24 opacity-90 drop-shadow-xl lg:block"
+        />
+        <img
+          src={withBasePath("/img/navidad-regalos2.webp")}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none absolute bottom-6 right-4 z-10 hidden w-24 opacity-90 drop-shadow-xl lg:block"
         />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-24 lg:px-8">

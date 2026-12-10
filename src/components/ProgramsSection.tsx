@@ -17,7 +17,7 @@ import {
   siteConfig,
   withBasePath,
 } from "@/config/siteConfig";
-import { SantaHat, SnowCapEdge } from "./ChristmasDecor";
+import { PeekingGrinch, SantaHat, SnowCapEdge } from "./ChristmasDecor";
 
 interface ProgramsSectionProps {
   onSelectProgram: (programId: ProgramId) => void;
@@ -172,7 +172,23 @@ export function ProgramsSection({
   onOpenQuiz,
 }: ProgramsSectionProps) {
   return (
-    <section id="programas" className="relative py-16 sm:py-24">
+    <section id="programas" className="relative overflow-hidden py-16 sm:py-24">
+      {/* Adornos navideños laterales */}
+      <img
+        src={withBasePath("/img/navidad-arbol.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute top-12 left-3 hidden w-24 opacity-85 drop-shadow-md 2xl:block"
+      />
+      <img
+        src={withBasePath("/img/navidad-corona.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute top-16 right-4 hidden w-24 opacity-85 drop-shadow-md 2xl:block"
+      />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
           <div className="flex flex-col items-center justify-center gap-4 md:flex-row">
@@ -195,22 +211,12 @@ export function ProgramsSection({
             </div>
 
             {/* El Grinch divertido cuidando las vacantes */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="flex shrink-0 flex-col items-center"
-            >
-              <span className="mb-1 rounded-full bg-rojo-afiche px-3 py-1 text-[11px] font-extrabold text-crema shadow-sm">
-                ¡Que el Grinch no se robe tu vacante!
-              </span>
-              <img
-                src={withBasePath("/img/navidad-grinch.webp")}
-                alt="El Grinch con gorro de Navidad invitándote a reservar tu vacante"
-                loading="lazy"
-                className="h-32 w-auto drop-shadow-lg sm:h-36"
-              />
-            </motion.div>
+            <PeekingGrinch
+              side="right"
+              caption="¡Que el Grinch no se robe tu vacante!"
+              clickCaption="¡Grrr! ¡Inscríbete hoy antes del 27 de diciembre!"
+              className="shrink-0"
+            />
           </div>
 
           {/* Disparador del mini-test vocacional */}

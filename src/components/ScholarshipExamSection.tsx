@@ -81,6 +81,7 @@ type BecaFormValues = z.infer<typeof becaSchema>;
 
 export function ScholarshipExamSection() {
   const [flyerZoom, setFlyerZoom] = useState(false);
+  const [qrZoom, setQrZoom] = useState(false);
   const [copiedYape, setCopiedYape] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -169,7 +170,46 @@ export function ScholarshipExamSection() {
       id="examen-becas"
       className="relative overflow-hidden bg-gradient-to-b from-guinda-deep via-guinda to-guinda-dark text-crema"
     >
-      {/* Guirnalda navideña superior */}
+      {/* Fondo sutil de árboles de Navidad */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-cover bg-bottom opacity-20 mix-blend-luminosity"
+        style={{
+          backgroundImage: `url('${withBasePath("/img/navidad-fondo-arboles.webp")}')`,
+        }}
+      />
+
+      {/* Adornos navideños colgantes a los costados */}
+      <img
+        src={withBasePath("/img/navidad-esferas.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="ornament-sway pointer-events-none absolute -top-2 left-2 z-10 hidden w-28 opacity-90 drop-shadow-lg xl:block"
+      />
+      <img
+        src={withBasePath("/img/navidad-esferas.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="ornament-sway pointer-events-none absolute -top-2 right-2 z-10 hidden w-28 -scale-x-100 opacity-90 drop-shadow-lg xl:block"
+      />
+      <img
+        src={withBasePath("/img/navidad-arbol.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute bottom-12 left-3 z-10 hidden w-24 opacity-85 drop-shadow-xl 2xl:block"
+      />
+      <img
+        src={withBasePath("/img/navidad-regalos2.webp")}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute bottom-12 right-3 z-10 hidden w-24 opacity-85 drop-shadow-xl 2xl:block"
+      />
+
+      {/* Guirnalda navideña superior con parpadeo constante */}
       <ChristmasLightsGarland className="relative z-10" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-6 pb-16 sm:px-6 sm:pb-24 lg:px-8">
@@ -521,43 +561,66 @@ export function ScholarshipExamSection() {
                   )}
                 </div>
 
-                {/* Mini bloque Yape S/ 1.00 */}
-                <div className="flex flex-col items-center gap-3 rounded-2xl border border-[#742284]/25 bg-[#742284]/[0.06] p-3.5 sm:flex-row dark:border-[#a855f7]/30 dark:bg-[#742284]/20">
-                  <div className="shrink-0 rounded-xl bg-[#742284] p-1.5">
+                {/* Bloque Yape S/ 1.00 más grande e interactivo (clic para expandir) */}
+                <div className="flex flex-col items-center gap-4 rounded-2xl border-2 border-[#742284]/35 bg-gradient-to-br from-[#742284]/10 via-white to-dorado/10 p-4 shadow-sm sm:flex-row dark:border-[#a855f7]/40 dark:from-[#742284]/25 dark:via-guinda-deep dark:to-guinda-dark">
+                  <button
+                    type="button"
+                    onClick={() => setQrZoom(true)}
+                    aria-label="Ampliar código QR de Yape a tamaño completo"
+                    className="group relative shrink-0 overflow-hidden rounded-2xl bg-[#742284] p-2 shadow-lg ring-2 ring-[#742284]/30 transition hover:scale-105 hover:ring-dorado focus-visible:outline-dorado"
+                  >
                     <img
                       src={siteConfig.contact.yapeQr}
-                      alt="QR Yape inscripción Examen de Becas S/ 1.00"
+                      alt="QR Yape inscripción Examen de Becas S/ 1.00 - clic para ampliar"
                       loading="lazy"
-                      className="h-24 w-20 rounded-lg object-cover"
+                      className="h-44 w-36 rounded-xl object-cover sm:h-48 sm:w-40"
                     />
-                  </div>
+                    <span className="absolute inset-x-2 bottom-2 inline-flex items-center justify-center gap-1 rounded-full bg-guinda-deep/90 px-2.5 py-1 text-[11px] font-extrabold text-dorado shadow backdrop-blur-sm transition group-hover:bg-dorado group-hover:text-tinta">
+                      <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                      Toca para ampliar
+                    </span>
+                  </button>
                   <div className="flex-1 text-center text-xs sm:text-left">
-                    <p className="inline-flex items-center gap-1 font-extrabold uppercase text-[#742284] dark:text-[#e9d5ff]">
+                    <p className="inline-flex items-center gap-1.5 rounded-full bg-[#742284]/15 px-3 py-1 text-[11px] font-extrabold uppercase text-[#742284] dark:bg-[#a855f7]/25 dark:text-[#e9d5ff]">
                       <QrCode className="h-3.5 w-3.5" aria-hidden="true" />
                       Derecho de examen: S/ 1.00 por Yape
                     </p>
-                    <p className="mt-1 text-tinta-secundaria dark:text-crema/85">
-                      Yapea al <strong>{siteConfig.contact.whatsappDisplayPrimary}</strong>{" "}
-                      ({siteConfig.contact.yapeHolder}) y envía tu captura por
-                      WhatsApp al finalizar.
+                    <p className="mt-2 text-sm font-bold text-tinta dark:text-crema">
+                      Titular: {siteConfig.contact.yapeHolder}
                     </p>
-                    <button
-                      type="button"
-                      onClick={handleCopyYape}
-                      className="mt-2 inline-flex items-center gap-1 rounded-lg bg-[#742284] px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-[#5f1a6d]"
-                    >
-                      {copiedYape ? (
-                        <>
-                          <Check className="h-3 w-3" />
-                          ¡Número copiado!
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          Copiar 926 030 085
-                        </>
-                      )}
-                    </button>
+                    <p className="mt-1 leading-relaxed text-tinta-secundaria dark:text-crema/85">
+                      Haz clic en el QR para verlo en <strong>tamaño completo</strong>,
+                      yapea <strong>S/ 1.00</strong> al{" "}
+                      <strong>{siteConfig.contact.whatsappDisplayPrimary}</strong> y
+                      envía tu comprobante por WhatsApp al finalizar.
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                      <button
+                        type="button"
+                        onClick={handleCopyYape}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#742284] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#5f1a6d]"
+                      >
+                        {copiedYape ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            ¡Número copiado!
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            Copiar 926 030 085
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setQrZoom(true)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#742284]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#742284] transition hover:bg-[#742284]/10 dark:border-[#a855f7]/40 dark:bg-guinda-deep dark:text-dorado"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" />
+                        Ver QR grande
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -605,6 +668,77 @@ export function ScholarshipExamSection() {
         fillClass="fill-crema dark:fill-guinda-deep"
         className="relative z-10 -mb-px"
       />
+
+      {/* Lightbox para ampliar el código QR de Yape a tamaño completo */}
+      <AnimatePresence>
+        {qrZoom && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Código QR de Yape en tamaño completo"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setQrZoom(false)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md overflow-hidden rounded-3xl border-4 border-dorado bg-[#742284] p-4 text-center text-white shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setQrZoom(false)}
+                aria-label="Cerrar código QR"
+                className="absolute right-3 top-3 rounded-full bg-black/35 p-2 text-white hover:bg-black/55"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <p className="font-display text-xl font-bold uppercase text-dorado">
+                Yape · Examen de Becas (S/ 1.00)
+              </p>
+              <p className="mb-3 text-xs text-white/90">
+                Escanea el código y envía tu comprobante al WhatsApp{" "}
+                <strong>{siteConfig.contact.whatsappDisplayPrimary}</strong>
+              </p>
+              <img
+                src={siteConfig.contact.yapeQr}
+                alt={`QR Yape tamaño completo - ${siteConfig.contact.yapeHolder}`}
+                className="mx-auto max-h-[68vh] w-auto rounded-2xl shadow-xl"
+              />
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleCopyYape}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-dorado px-5 py-2 text-xs font-extrabold uppercase text-tinta shadow hover:bg-dorado-soft"
+                >
+                  {copiedYape ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      ¡Copiado!
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" />
+                      Copiar {siteConfig.contact.whatsappDisplayPrimary}
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQrZoom(false)}
+                  className="rounded-full border border-white/40 px-4 py-2 text-xs font-bold text-white hover:bg-white/10"
+                >
+                  Cerrar
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Lightbox para ampliar el flyer */}
       <AnimatePresence>
