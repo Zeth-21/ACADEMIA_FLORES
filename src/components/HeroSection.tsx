@@ -205,7 +205,8 @@ export function HeroSection() {
               </strong>{" "}
               — Prepárate en Ayacucho para ingresar a la UNSCH, destacar en tu
               colegio o postular al COAR con nuestra plana de 21 docentes
-              especialistas, simulacros tipo admisión y Sistema Virtual.
+              especialistas, simulacros tipo admisión y acceso al Sistema
+              Académico.
             </motion.p>
 
             {/* Chips de inicio y resolución */}

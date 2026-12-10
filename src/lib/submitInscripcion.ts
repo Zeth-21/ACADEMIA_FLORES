@@ -10,9 +10,8 @@ export interface InscripcionPayload {
   fechaNacimiento: string;
   edad: string;
   telefonoEstudiante: string;
-  correoElectronico: string;
-  direccionActual: string;
-  distrito: string;
+  direccionActual?: string;
+  distrito?: string;
   esExalumno: "Sí" | "No";
   // Paso 2: Datos académicos
   sedePreferencia: string;
@@ -22,7 +21,6 @@ export interface InscripcionPayload {
   areaAcademica?: string;
   rindioExamenes?: "Sí" | "No" | "";
   promedioRendimiento?: string;
-  turnoCiclo: string;
   // Paso 3: Apoderado
   apoderadoNombres: string;
   apoderadoDni: string;

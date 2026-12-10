@@ -75,18 +75,8 @@ const inscripcionSchema = z
         phoneRegex,
         "El celular debe tener 9 dígitos y empezar con 9."
       ),
-    correoElectronico: z
-      .string()
-      .trim()
-      .email("Ingresa un correo electrónico válido para tu Sistema Virtual."),
-    direccionActual: z
-      .string()
-      .trim()
-      .min(5, "Ingresa tu dirección actual."),
-    distrito: z
-      .string()
-      .trim()
-      .min(3, "Indica tu distrito (ej. San Juan Bautista, Ayacucho)."),
+    direccionActual: z.string().trim().optional(),
+    distrito: z.string().trim().optional(),
     esExalumno: z.enum(["Sí", "No"], {
       required_error: "Indica si estudiaste antes en Academia Flores.",
     }),
@@ -105,10 +95,6 @@ const inscripcionSchema = z
     areaAcademica: z.string().optional(),
     rindioExamenes: z.enum(["Sí", "No", ""]).optional(),
     promedioRendimiento: z.string().optional(),
-    turnoCiclo: z
-      .string()
-      .trim()
-      .min(1, "Selecciona tu turno o ciclo de preferencia."),
 
     // Paso 3: Apoderado
     apoderadoNombres: z
@@ -235,7 +221,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
       fechaNacimiento: "",
       edad: "",
       telefonoEstudiante: "",
-      correoElectronico: "",
       direccionActual: "",
       distrito: "",
       esExalumno: "No",
@@ -246,7 +231,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
       areaAcademica: "",
       rindioExamenes: "",
       promedioRendimiento: "",
-      turnoCiclo: siteConfig.formOptions.turnos[0],
       apoderadoNombres: "",
       apoderadoDni: "",
       apoderadoCelular: "",
@@ -283,12 +267,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
     if (!prog) return;
     setValue("programa", externalProgram, { shouldValidate: true });
     setValue("sedePreferencia", prog.sedes[0]);
-    setValue(
-      "turnoCiclo",
-      externalProgram === "preuniversitario"
-        ? siteConfig.formOptions.turnos[0]
-        : siteConfig.formOptions.turnosEscolarCoar[0]
-    );
     setStep(1);
   }, [externalProgram, setValue]);
 
@@ -334,7 +312,7 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
     }
   }, [watched.fechaNacimiento, watched.edad, setValue]);
 
-  // Asegurar que la sede y el turno correspondan al programa elegido
+  // Asegurar que la sede corresponda al programa elegido
   const handleProgramSwitch = (programId: ProgramId) => {
     const prog = siteConfig.programs.find((p) => p.id === programId);
     if (!prog) return;
@@ -342,12 +320,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
     if (!prog.sedes.includes(watched.sedePreferencia)) {
       setValue("sedePreferencia", prog.sedes[0]);
     }
-    setValue(
-      "turnoCiclo",
-      programId === "preuniversitario"
-        ? siteConfig.formOptions.turnos[0]
-        : siteConfig.formOptions.turnosEscolarCoar[0]
-    );
     if (programId === "escolar") {
       setValue("grado", siteConfig.formOptions.gradosEscolar[0]);
     } else if (
@@ -379,13 +351,10 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
         "dniEstudiante",
         "fechaNacimiento",
         "telefonoEstudiante",
-        "correoElectronico",
-        "direccionActual",
-        "distrito",
         "esExalumno",
       ];
     } else if (step === 2) {
-      fields = ["sedePreferencia", "colegio", "grado", "turnoCiclo"];
+      fields = ["sedePreferencia", "colegio", "grado"];
       if (watched.programa === "preuniversitario") {
         fields.push("carreraUniversidad", "areaAcademica", "rindioExamenes");
       }
@@ -431,9 +400,8 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
       fechaNacimiento: values.fechaNacimiento,
       edad: values.edad || computeAge(values.fechaNacimiento),
       telefonoEstudiante: values.telefonoEstudiante.trim(),
-      correoElectronico: values.correoElectronico.trim(),
-      direccionActual: values.direccionActual.trim(),
-      distrito: values.distrito.trim(),
+      direccionActual: values.direccionActual?.trim() || "",
+      distrito: values.distrito?.trim() || "",
       esExalumno: values.esExalumno,
       sedePreferencia: values.sedePreferencia,
       colegio: values.colegio.trim(),
@@ -448,7 +416,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
         values.programa === "preuniversitario" ? values.rindioExamenes : "",
       promedioRendimiento:
         values.programa === "coar" ? values.promedioRendimiento?.trim() : "",
-      turnoCiclo: values.turnoCiclo,
       apoderadoNombres: values.apoderadoNombres.trim(),
       apoderadoDni: values.apoderadoDni.trim(),
       apoderadoCelular: values.apoderadoCelular.trim(),
@@ -619,9 +586,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                 </p>
                 <p className="mt-1">
                   <strong>Sede:</strong> {watched.sedePreferencia}
-                </p>
-                <p className="mt-1">
-                  <strong>Ciclo / Turno:</strong> {watched.turnoCiclo}
                 </p>
                 {investment.discountApplied && (
                   <p className="mt-2 rounded-lg bg-rojo-afiche px-3 py-1.5 text-xs font-extrabold text-crema">
@@ -825,60 +789,38 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                         </div>
                       </div>
 
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <div>
-                          <label
-                            htmlFor="telefonoEstudiante"
-                            className="form-label"
-                          >
-                            Teléfono / WhatsApp del estudiante *
-                          </label>
-                          <input
-                            id="telefonoEstudiante"
-                            type="tel"
-                            inputMode="numeric"
-                            maxLength={9}
-                            autoComplete="tel-national"
-                            placeholder="Ej. 987654321"
-                            className="form-input"
-                            {...register("telefonoEstudiante")}
-                          />
-                          {errors.telefonoEstudiante && (
-                            <p className="form-error">
-                              <AlertCircle className="h-4 w-4 shrink-0" />
-                              {errors.telefonoEstudiante.message}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="correoElectronico"
-                            className="form-label"
-                          >
-                            Correo electrónico (Sistema Virtual) *
-                          </label>
-                          <input
-                            id="correoElectronico"
-                            type="email"
-                            autoComplete="email"
-                            placeholder="estudiante@gmail.com"
-                            className="form-input"
-                            {...register("correoElectronico")}
-                          />
-                          {errors.correoElectronico && (
-                            <p className="form-error">
-                              <AlertCircle className="h-4 w-4 shrink-0" />
-                              {errors.correoElectronico.message}
-                            </p>
-                          )}
-                        </div>
+                      <div>
+                        <label
+                          htmlFor="telefonoEstudiante"
+                          className="form-label"
+                        >
+                          Teléfono / WhatsApp del estudiante *
+                        </label>
+                        <input
+                          id="telefonoEstudiante"
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={9}
+                          autoComplete="tel-national"
+                          placeholder="Ej. 987654321"
+                          className="form-input"
+                          {...register("telefonoEstudiante")}
+                        />
+                        {errors.telefonoEstudiante && (
+                          <p className="form-error">
+                            <AlertCircle className="h-4 w-4 shrink-0" />
+                            {errors.telefonoEstudiante.message}
+                          </p>
+                        )}
                       </div>
 
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div>
                           <label htmlFor="direccionActual" className="form-label">
-                            Dirección actual *
+                            Dirección actual{" "}
+                            <span className="font-normal text-tinta-secundaria dark:text-crema/65">
+                              (Opcional)
+                            </span>
                           </label>
                           <input
                             id="direccionActual"
@@ -888,17 +830,14 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                             className="form-input"
                             {...register("direccionActual")}
                           />
-                          {errors.direccionActual && (
-                            <p className="form-error">
-                              <AlertCircle className="h-4 w-4 shrink-0" />
-                              {errors.direccionActual.message}
-                            </p>
-                          )}
                         </div>
 
                         <div>
                           <label htmlFor="distrito" className="form-label">
-                            Distrito *
+                            Distrito{" "}
+                            <span className="font-normal text-tinta-secundaria dark:text-crema/65">
+                              (Opcional)
+                            </span>
                           </label>
                           <input
                             id="distrito"
@@ -908,12 +847,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                             className="form-input"
                             {...register("distrito")}
                           />
-                          {errors.distrito && (
-                            <p className="form-error">
-                              <AlertCircle className="h-4 w-4 shrink-0" />
-                              {errors.distrito.message}
-                            </p>
-                          )}
                         </div>
                       </div>
 
@@ -923,8 +856,8 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                           ¿Estudiaste antes en Academia Flores? *
                         </span>
                         <p className="mb-3 text-xs text-tinta-secundaria dark:text-crema/80">
-                          Clave para validar el descuento de S/ 50 en
-                          Preuniversitario hasta el{" "}
+                          Clave para validar el descuento de S/ 50 en todos los
+                          programas hasta el{" "}
                           {siteConfig.dates.alumniDiscountDeadlineLabel}.
                         </p>
                         <div className="flex flex-wrap gap-3">
@@ -1178,33 +1111,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                         </div>
                       )}
 
-                      {/* Turno o ciclo de preferencia */}
-                      <div>
-                        <label htmlFor="turnoCiclo" className="form-label">
-                          Turno o ciclo de preferencia *
-                        </label>
-                        <select
-                          id="turnoCiclo"
-                          className="form-input"
-                          {...register("turnoCiclo")}
-                        >
-                          {(watched.programa === "preuniversitario"
-                            ? siteConfig.formOptions.turnos
-                            : siteConfig.formOptions.turnosEscolarCoar
-                          ).map((turno) => (
-                            <option key={turno} value={turno}>
-                              {turno}
-                            </option>
-                          ))}
-                        </select>
-                        {errors.turnoCiclo && (
-                          <p className="form-error">
-                            <AlertCircle className="h-4 w-4 shrink-0" />
-                            {errors.turnoCiclo.message}
-                          </p>
-                        )}
-                      </div>
-
                       {/* Nota informativa oficial del programa */}
                       <div className="flex items-start gap-3 rounded-xl border-l-4 border-dorado-dark bg-dorado/15 p-4 text-sm text-tinta dark:bg-dorado/10 dark:text-crema">
                         <Info
@@ -1409,7 +1315,7 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                           <span className="text-sm leading-snug">
                             Autorizo el contacto por WhatsApp o llamada
                             telefónica para el envío de información académica y
-                            acceso al Sistema Virtual. *
+                            acceso al Sistema Académico. *
                           </span>
                         </label>
                         {errors.autorizaContacto && (
@@ -1559,15 +1465,6 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                   </span>
                   <p className="mt-0.5 font-bold text-tinta dark:text-crema">
                     {watched.sedePreferencia || "Por seleccionar"}
-                  </p>
-                </div>
-
-                <div>
-                  <span className="text-xs font-bold uppercase text-tinta-secundaria dark:text-crema/65">
-                    Turno / Inicio
-                  </span>
-                  <p className="mt-0.5 font-bold text-tinta dark:text-crema">
-                    {watched.turnoCiclo || "Ciclo Verano 2027"}
                   </p>
                 </div>
 

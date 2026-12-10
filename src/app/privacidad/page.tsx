@@ -59,8 +59,7 @@ export default function PrivacidadPage() {
                   {siteConfig.brand.cycleName}.
                 </li>
                 <li>
-                  Habilitar el acceso del estudiante a nuestro Sistema Virtual
-                  mediante su correo electrónico.
+                  Habilitar el acceso del estudiante a nuestro Sistema Académico.
                 </li>
                 <li>
                   Enviar reportes académicos de notas en línea, asistencia y

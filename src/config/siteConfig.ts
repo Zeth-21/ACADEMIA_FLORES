@@ -75,7 +75,7 @@ export const siteConfig = {
     name: "Academia Preuniversitaria Flores",
     shortName: "Academia Flores",
     slogan: "Donde tu talento florece",
-    resolution: "CON.R.D.R: 0373-2025",
+    resolution: "R.D.R. N.° 373-2025",
     dreaText: "Autorizada por la DREA · R.D.R. N.° 373-2025",
     cycleName: "Ciclo Verano 2027",
     city: "Ayacucho, Perú",
@@ -136,11 +136,11 @@ export const siteConfig = {
     },
   ],
 
-  // Contadores del Hero — SIN cifras inventadas. Completa los marcadores con tus datos reales.
+  // Contadores del Hero (cifras reales confirmadas)
   heroStats: [
     {
-      value: null as number | null,
-      placeholder: "[COMPLETAR: N.° ingresantes]",
+      value: 100 as number | null,
+      placeholder: "",
       suffix: "+",
       label: "Ingresantes UNSCH y universidades",
     },
@@ -157,14 +157,14 @@ export const siteConfig = {
       label: "Sedes en Ayacucho",
     },
     {
-      value: null as number | null,
-      placeholder: "[COMPLETAR: años]",
+      value: 2 as number | null,
+      placeholder: "",
       suffix: "",
       label: "Años formando cachimbos",
     },
   ],
 
-  // 3 Programas principales (datos exactos del PDF Formularios_inscripcion_corregido.pdf y afiches)
+  // 3 Programas principales (todos con acceso al Sistema Académico y descuento S/ 50 exalumnos)
   programs: [
     {
       id: "preuniversitario",
@@ -177,16 +177,16 @@ export const siteConfig = {
       alumniDiscount: 50,
       targetAudience: "Postulantes a la UNSCH y otras universidades",
       description:
-        "Preparación intensiva por áreas académicas con simulacros tipo admisión, material actualizado y plana de 21 docentes especialistas.",
+        "Preparación intensiva por áreas académicas con simulacros tipo admisión, material actualizado, acceso al Sistema Académico y plana de 21 docentes especialistas.",
       schedule: "Inicios: 28 de diciembre y 04 de enero",
       highlights: [
         "Duración de 12 semanas intensivas",
         "Descuento de S/ 50 para exalumnos Flores hasta el 27 de diciembre (S/ 450)",
-        "Simulacros semanales tipo examen de admisión UNSCH",
-        "Acceso al Sistema Virtual y reporte de notas al apoderado",
+        "Acceso al Sistema Académico para seguimiento de notas y material",
+        "Simulacros semanales tipo examen de admisión UNSCH y reporte al apoderado",
       ],
       formNote:
-        "Referencia Ciclo Verano 2027 – Preuniversitario: Duración de 12 semanas | Inversión: S/ 500.00 (Descuento de S/ 50.00 para exalumnos Flores hasta el 27 de diciembre).",
+        "Referencia Ciclo Verano 2027 – Preuniversitario: Duración de 12 semanas | Inversión: S/ 500.00 (Descuento de S/ 50.00 para exalumnos Flores hasta el 27 de diciembre). Incluye acceso al Sistema Académico.",
       sedes: [
         "Av. Cusco – Frente al Parque Ecológico",
         "Jr. Mariano Bellido N.° 119 (Frente a la Municipalidad Distrital de San Juan Bautista)",
@@ -202,19 +202,19 @@ export const siteConfig = {
       duration: "8 semanas",
       price: 400,
       priceLabel: "S/ 400",
-      alumniDiscount: 0,
+      alumniDiscount: 50,
       targetAudience: "Estudiantes de 3.°, 4.° y 5.° de secundaria",
       description:
-        "Enfocado en reforzamiento y adelanto escolar en Matemática, Ciencias y Comunicación para destacar en el año escolar y construir base preuniversitaria.",
+        "Enfocado en reforzamiento y adelanto escolar en Matemática, Ciencias y Comunicación con acceso al Sistema Académico para destacar en el año escolar.",
       schedule: "Inicio: 04 de enero · 8:00 a. m. a 1:00 p. m.",
       highlights: [
         "Duración de 8 semanas (del 04 de enero al 19 de febrero)",
-        "Reforzamiento y adelanto en Aritmética, Álgebra, Geometría, Física, Química y Comunicación",
-        "Evaluaciones continuas y seguimiento académico personalizado",
-        "Reporte de notas y asistencia por WhatsApp al apoderado",
+        "Descuento de S/ 50 para exalumnos Flores hasta el 27 de diciembre (S/ 350)",
+        "Acceso al Sistema Académico para estudiantes y apoderados",
+        "Reforzamiento y adelanto en Matemática, Ciencias, Comunicación y reporte por WhatsApp",
       ],
       formNote:
-        "Referencia Ciclo Verano 2027 – Escolar (3.°, 4.° y 5.° de secundaria): Enfocado en reforzamiento y adelanto escolar. Duración de 8 semanas | Inversión: S/ 400.00.",
+        "Referencia Ciclo Verano 2027 – Escolar (3.°, 4.° y 5.° de secundaria): Enfocado en reforzamiento y adelanto escolar. Duración de 8 semanas | Inversión: S/ 400.00 (Descuento de S/ 50.00 para exalumnos hasta el 27 de diciembre). Incluye acceso al Sistema Académico.",
       sedes: [
         "IEP José Abelardo Quiñones",
         "IEP San Ramón",
@@ -228,21 +228,21 @@ export const siteConfig = {
       shortName: "COAR",
       badge: "Alto Rendimiento",
       duration: "8 semanas",
-      price: 350, // Según Formularios_inscripcion_corregido.pdf (pág. 4). Cambia a null si deseas mostrar "Consultar".
+      price: 350,
       priceLabel: "S/ 350",
-      alumniDiscount: 0,
+      alumniDiscount: 50,
       targetAudience: "Estudiantes de alto rendimiento postulantes al COAR",
       description:
-        "Preparación especializada dirigida a estudiantes destacados que postulan al Colegio de Alto Rendimiento, con evaluaciones adaptadas a las competencias COAR.",
+        "Preparación especializada dirigida a estudiantes destacados que postulan al Colegio de Alto Rendimiento, con evaluaciones tipo COAR y acceso al Sistema Académico.",
       schedule: "Inicio: 04 de enero · 8 semanas",
       highlights: [
         "Evaluaciones adaptadas a las competencias del proceso único de admisión COAR",
-        "Razonamiento lógico-matemático, comprensión lectora y entrevista personal",
-        "Acompañamiento cercano y retroalimentación semanal",
-        "Reportes de progreso directo al padre o apoderado",
+        "Descuento de S/ 50 para exalumnos Flores hasta el 27 de diciembre (S/ 300)",
+        "Acceso al Sistema Académico con seguimiento continuo",
+        "Razonamiento lógico-matemático, comprensión lectora y reportes al apoderado",
       ],
       formNote:
-        "Programa COAR: Dirigido a estudiantes de alto rendimiento que postulan o se preparan para el Colegio de Alto Rendimiento, con evaluaciones adaptadas a las competencias del proceso COAR. Duración de 8 semanas | Inversión: S/ 350.00.",
+        "Programa COAR: Dirigido a estudiantes de alto rendimiento que postulan al Colegio de Alto Rendimiento, con evaluaciones adaptadas a las competencias COAR. Duración de 8 semanas | Inversión: S/ 350.00 (Descuento de S/ 50.00 para exalumnos hasta el 27 de diciembre). Incluye acceso al Sistema Académico.",
       sedes: [
         "IEP José Abelardo Quiñones",
         "IEP San Ramón",
@@ -262,9 +262,9 @@ export const siteConfig = {
     },
     {
       icon: "laptop",
-      title: "Sistema Virtual integrado",
+      title: "Sistema Académico en todos los programas",
       description:
-        "Acceso con tu correo electrónico a material académico, resultados de exámenes y recursos de repaso desde cualquier dispositivo.",
+        "Todos los programas incluyen acceso a nuestro Sistema Académico con material de estudio, resultados de evaluaciones y seguimiento continuo.",
     },
     {
       icon: "message-square-heart",
@@ -292,7 +292,7 @@ export const siteConfig = {
     },
   ],
 
-  // Sedes oficiales con fotos extraídas de los afiches
+  // Sedes oficiales con fotos en alta resolución y ubicaciones exactas de Google Maps
   sedes: [
     {
       id: "av-cusco",
@@ -300,9 +300,8 @@ export const siteConfig = {
       reference: "Av. Cusco – Frente al Parque Ecológico, Ayacucho",
       group: "preuniversitario",
       image: withBasePath("/img/sede-av-cusco.webp"),
-      mapsQuery: "Av. Cusco frente al Parque Ecologico Ayacucho Peru",
-      mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Av.+Cusco+Parque+Ecologico+Ayacucho+Peru",
+      mapsQuery: "-13.1729598,-74.2071211",
+      mapsUrl: "https://maps.app.goo.gl/JtV3BGPhZnpo6ex17",
     },
     {
       id: "mariano-bellido",
@@ -311,10 +310,8 @@ export const siteConfig = {
         "Jr. Mariano Bellido N.° 119 (Frente a la Municipalidad Distrital de San Juan Bautista)",
       group: "preuniversitario",
       image: withBasePath("/img/sede-mariano-bellido.webp"),
-      mapsQuery:
-        "Jr. Mariano Bellido 119 San Juan Bautista Ayacucho Peru",
-      mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Jr.+Mariano+Bellido+119+San+Juan+Bautista+Ayacucho+Peru",
+      mapsQuery: "-13.166642,-74.223533",
+      mapsUrl: "https://maps.app.goo.gl/BE2fQjhy2WgaBDBH6",
     },
     {
       id: "jr-sol",
@@ -342,9 +339,8 @@ export const siteConfig = {
       reference: "Sede Escolar y COAR · Ayacucho",
       group: "escolar_coar",
       image: withBasePath("/img/sede-san-ramon.webp"),
-      mapsQuery: "IEP San Ramon Ayacucho Peru",
-      mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=IEP+San+Ramon+Ayacucho+Peru",
+      mapsQuery: "-13.1708643,-74.2273749",
+      mapsUrl: "https://maps.app.goo.gl/Wrz4FtN2QG9C3hrX7",
     },
     {
       id: "iep-milagros",
@@ -352,9 +348,8 @@ export const siteConfig = {
       reference: "Sede Escolar y COAR · Ayacucho",
       group: "escolar_coar",
       image: withBasePath("/img/sede-milagros.webp"),
-      mapsQuery: "IEP Senor de los Milagros Ayacucho Peru",
-      mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=IEP+Senor+de+los+Milagros+Ayacucho+Peru",
+      mapsQuery: "-13.1567603,-74.2162386",
+      mapsUrl: "https://maps.app.goo.gl/wDwCrPv8aX24giRU9",
     },
   ] as SedeConfig[],
 
@@ -502,12 +497,12 @@ export const siteConfig = {
     {
       question: "¿Cuáles son los horarios de clases?",
       answer:
-        "En el Ciclo Escolar Secundaria el horario es de 8:00 a. m. a 1:00 p. m. (Primaria de 8:00 a. m. a 12:30 p. m.). En el programa Preuniversitario contamos con turnos mañana y tarde según sede; puedes indicar tu turno de preferencia en el formulario.",
+        "En el Ciclo Escolar Secundaria el horario es de 8:00 a. m. a 1:00 p. m. (Primaria de 8:00 a. m. a 12:30 p. m.). En el programa Preuniversitario contamos con horarios organizados por sede; al confirmar tu matrícula por WhatsApp te indicaremos tu aula y horario exacto.",
     },
     {
       question: "¿Cómo funciona el descuento de S/ 50 para exalumnos?",
       answer:
-        "Si estudiaste antes en Academia Preuniversitaria Flores y te inscribes al programa Preuniversitario hasta el 27 de diciembre, accedes automáticamente a S/ 50 de descuento (inversión de S/ 450 en lugar de S/ 500). Solo marca 'Sí' en la pregunta de exalumno del formulario y validaremos tu registro.",
+        "Si estudiaste antes en Academia Preuniversitaria Flores y te inscribes en cualquiera de nuestros programas (Preuniversitario, Escolar o COAR) hasta el 27 de diciembre, accedes automáticamente a S/ 50 de descuento. Solo marca 'Sí' en la pregunta de exalumno del formulario y validaremos tu registro.",
     },
     {
       question: "¿Qué formas de pago aceptan?",
@@ -517,7 +512,7 @@ export const siteConfig = {
     {
       question: "¿Qué incluye la inscripción?",
       answer:
-        "Incluye clases presenciales con nuestra plana docente especializada, material de estudio, simulacros y evaluaciones periódicas, acceso al Sistema Virtual mediante tu correo electrónico y reportes continuos de notas y asistencia al WhatsApp del apoderado.",
+        "Incluye clases presenciales con nuestra plana docente especializada, material de estudio, simulacros y evaluaciones periódicas, acceso al Sistema Académico en todos los programas y reportes continuos de notas y asistencia al WhatsApp del apoderado.",
     },
     {
       question: "¿Qué requisitos se necesitan para el programa COAR?",
@@ -577,7 +572,6 @@ export function calculateInvestment(
 
   const deadline = new Date(siteConfig.dates.alumniDiscountDeadlineISO);
   const eligible =
-    programId === "preuniversitario" &&
     isAlumni &&
     program.alumniDiscount > 0 &&
     now.getTime() <= deadline.getTime();
