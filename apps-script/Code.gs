@@ -20,7 +20,23 @@ var CONFIG = {
   CORREO_ACADEMIA: "admision@academiaflores.edu.pe",
   ENVIAR_CORREO_ESTUDIANTE: false, // Cambiar a true si deseas confirmación automática al estudiante
   PREFIJO_CODIGO: "FLO-2027-",
+  PREFIJO_BECA: "BECA-2026-",
 };
+
+var HEADERS_BECAS = [
+  "Fecha y Hora (Lima)",
+  "Código",
+  "Estado",
+  "Nombres Completos",
+  "DNI / CE",
+  "Celular Postulante",
+  "Grado / Condición",
+  "Colegio de Procedencia",
+  "Sede del Examen",
+  "Celular Apoderado",
+  "Derecho Inscripción",
+  "Origen Lead (UTM)",
+];
 
 // ====== DEFINICIÓN DE COLUMNAS POR PESTAÑA ======
 var HEADERS_PRE = [
@@ -167,7 +183,7 @@ function doPost(e) {
     var dni = String(p.dniEstudiante || "").trim();
     var celular = String(p.telefonoEstudiante || "").trim();
 
-    if (!programa || ["preuniversitario", "escolar", "coar"].indexOf(programa) === -1) {
+    if (!programa || ["preuniversitario", "escolar", "coar", "examen_becas"].indexOf(programa) === -1) {
       return jsonResponse({ ok: false, message: "Programa inválido." });
     }
     if (nombres.length < 3 || !/^\d{8,12}$/.test(dni) || !/^9\d{8}$/.test(celular)) {
@@ -178,7 +194,10 @@ function doPost(e) {
     }
 
     // 3. Generar código único secuencial y fecha/hora en Lima
-    var codigo = generarCodigoSecuencial();
+    var codigo =
+      programa === "examen_becas"
+        ? generarCodigoBecaSecuencial()
+        : generarCodigoSecuencial();
     var timestamp = Utilities.formatDate(
       new Date(),
       CONFIG.ZONA_HORARIA,
@@ -271,6 +290,22 @@ function doPost(e) {
         p.apoderadoParentesco || "",
         p.precioCalculado || "",
         p.descuentoAplicado || "",
+        p.origenLead || "directo",
+      ]);
+    } else if (programa === "examen_becas") {
+      var sheetBecas = obtenerOCrearHoja(ss, "Examen_Becas", HEADERS_BECAS);
+      insertarFilaConEstado(sheetBecas, [
+        timestamp,
+        codigo,
+        "Pendiente",
+        nombres,
+        asText(dni),
+        asText(celular),
+        p.grado || "",
+        p.colegio || "",
+        p.sedePreferencia || "",
+        asText(p.apoderadoCelular),
+        p.precioCalculado || "S/ 1.00",
         p.origenLead || "directo",
       ]);
     }
@@ -377,6 +412,15 @@ function generarCodigoSecuencial() {
   props.setProperty("CONTADOR_INSCRIPCIONES", String(next));
   var padded = ("0000" + next).slice(-4);
   return CONFIG.PREFIJO_CODIGO + padded;
+}
+
+function generarCodigoBecaSecuencial() {
+  var props = PropertiesService.getScriptProperties();
+  var current = parseInt(props.getProperty("CONTADOR_BECAS") || "0", 10);
+  var next = current + 1;
+  props.setProperty("CONTADOR_BECAS", String(next));
+  var padded = ("0000" + next).slice(-4);
+  return CONFIG.PREFIJO_BECA + padded;
 }
 
 /**

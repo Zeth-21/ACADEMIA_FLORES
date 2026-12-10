@@ -6,11 +6,12 @@ import { Menu, X, ArrowRight, Phone } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 
 const NAV_LINKS = [
-  { href: "#programas", label: "Programas" },
-  { href: "#ingresantes", label: "Ingresantes" },
-  { href: "#sedes", label: "Sedes" },
-  { href: "#faq", label: "Preguntas frecuentes" },
-  { href: "#inscripcion", label: "Inscripción" },
+  { href: "#examen-becas", label: "Examen de Becas", highlight: true },
+  { href: "#programas", label: "Programas", highlight: false },
+  { href: "#ingresantes", label: "Ingresantes", highlight: false },
+  { href: "#sedes", label: "Sedes", highlight: false },
+  { href: "#faq", label: "Preguntas frecuentes", highlight: false },
+  { href: "#inscripcion", label: "Inscripción", highlight: false },
 ];
 
 export function Navbar() {
@@ -82,7 +83,11 @@ export function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="rounded-lg px-3.5 py-2 text-sm font-bold text-crema/90 transition-colors hover:bg-guinda-light/60 hover:text-dorado"
+                className={
+                  link.highlight
+                    ? "rounded-full bg-rojo-afiche px-3.5 py-2 text-sm font-extrabold text-dorado ring-1 ring-dorado/60 transition hover:bg-rojo-dark"
+                    : "rounded-lg px-3.5 py-2 text-sm font-bold text-crema/90 transition-colors hover:bg-guinda-light/60 hover:text-dorado"
+                }
               >
                 {link.label}
               </a>

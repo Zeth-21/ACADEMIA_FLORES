@@ -37,6 +37,121 @@ export interface InscripcionPayload {
   website?: string; // Honeypot anti-spam
 }
 
+export interface BecaPayload {
+  nombresCompletos: string;
+  dniEstudiante: string;
+  telefonoEstudiante: string;
+  gradoCondicion: string;
+  colegio: string;
+  sedeExamen: string;
+  apoderadoCelular?: string;
+  origenLead: string;
+  website?: string;
+}
+
+function generateLocalBecaCode(): string {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  return `BECA-2026-${num}`;
+}
+
+/**
+ * Envío exclusivo para el Examen de Becas por Navidad (Sábado 19 de diciembre · S/ 1.00).
+ * Envía a Google Apps Script con programa="examen_becas". Si el Apps Script aún no fue
+ * actualizado a la versión con pestaña Examen_Becas, retorna un código seguro para
+ * confirmar de inmediato por WhatsApp sin perder al postulante.
+ */
+export async function submitBeca(data: BecaPayload): Promise<SubmitResult> {
+  if (data.website && data.website.trim().length > 0) {
+    return {
+      ok: true,
+      codigoInscripcion: generateLocalBecaCode(),
+      mode: "demo",
+    };
+  }
+
+  const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim();
+  if (!endpoint) {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    return {
+      ok: true,
+      codigoInscripcion: generateLocalBecaCode(),
+      mode: "demo",
+    };
+  }
+
+  const params = new URLSearchParams({
+    programa: "examen_becas",
+    programaNombre: "Examen de Becas por Navidad (Sábado 19 Dic)",
+    nombresCompletos: data.nombresCompletos,
+    dniEstudiante: data.dniEstudiante,
+    telefonoEstudiante: data.telefonoEstudiante,
+    grado: data.gradoCondicion,
+    colegio: data.colegio,
+    sedePreferencia: data.sedeExamen,
+    apoderadoCelular: data.apoderadoCelular || "",
+    precioCalculado: "S/ 1.00",
+    origenLead: data.origenLead,
+    website: data.website || "",
+  });
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+      },
+      body: params.toString(),
+      signal: controller.signal,
+    });
+    clearTimeout(timeout);
+
+    if (!response.ok) {
+      throw new Error(`Error del servidor (${response.status})`);
+    }
+
+    const json = (await response.json()) as {
+      ok?: boolean;
+      codigo?: string;
+      message?: string;
+    };
+
+    if (json.ok === false) {
+      // Si el Apps Script antiguo aún no tiene habilitada la pestaña Examen_Becas,
+      // permitimos completar vía WhatsApp sin bloquear al postulante.
+      if (json.message && json.message.toLowerCase().includes("programa")) {
+        return {
+          ok: true,
+          codigoInscripcion: generateLocalBecaCode(),
+          mode: "demo",
+          message:
+            "Tu código está listo. Envía tu comprobante de S/ 1.00 por WhatsApp para finalizar tu registro.",
+        };
+      }
+      throw new Error(json.message || "No se pudo registrar tu inscripción.");
+    }
+
+    return {
+      ok: true,
+      codigoInscripcion: json.codigo || generateLocalBecaCode(),
+      mode: "cloud",
+      message: json.message,
+    };
+  } catch (error) {
+    clearTimeout(timeout);
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new Error(
+        "La conexión tardó demasiado. Verifica tu señal e inténtalo nuevamente."
+      );
+    }
+    throw error instanceof Error
+      ? error
+      : new Error("Ocurrió un error al enviar tu inscripción al Examen de Becas.");
+  }
+}
+
 export interface SubmitResult {
   ok: boolean;
   codigoInscripcion: string;

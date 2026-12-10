@@ -53,7 +53,13 @@ export function AnnouncementBar() {
             aria-hidden="true"
           />
           <span>
-            Inscripciones abiertas {siteConfig.brand.cycleName} · Exalumnos{" "}
+            <a
+              href="#examen-becas"
+              className="underline decoration-dorado underline-offset-2 hover:text-dorado"
+            >
+              Examen de Becas por Navidad (Sáb. 19 Dic · S/ 1.00)
+            </a>{" "}
+            · Verano 2027: Exalumnos{" "}
             <strong className="text-dorado">S/ 50 de descuento</strong> hasta el{" "}
             {siteConfig.dates.alumniDiscountDeadlineLabel}
           </span>

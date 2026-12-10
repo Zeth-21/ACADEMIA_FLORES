@@ -111,6 +111,43 @@
   }
 }
 
+/* Animaciones navideñas sutiles */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10px) translateX(0px);
+  }
+  50% {
+    transform: translateY(50vh) translateX(14px);
+  }
+  100% {
+    transform: translateY(105vh) translateX(-10px);
+  }
+}
+
+@keyframes bulb-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.snowflake-dot {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.christmas-bulb-a {
+  animation: bulb-twinkle 2.4s ease-in-out infinite;
+}
+
+.christmas-bulb-b {
+  animation: bulb-twinkle 2.4s ease-in-out 1.2s infinite;
+}
+
 /* Respeto estricto a prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {

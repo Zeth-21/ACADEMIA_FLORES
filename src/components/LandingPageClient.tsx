@@ -6,6 +6,8 @@ import { captureLeadSource } from "@/lib/analytics";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
+import { ScholarshipExamSection } from "./ScholarshipExamSection";
+import { SnowfallOverlay } from "./ChristmasDecor";
 import { ProgramsSection } from "./ProgramsSection";
 import { WhyFloresSection } from "./WhyFloresSection";
 import { IngresantesSection } from "./IngresantesSection";
@@ -37,11 +39,13 @@ export function LandingPageClient() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SnowfallOverlay />
       <AnnouncementBar />
       <Navbar />
 
       <main className="flex-1">
         <HeroSection />
+        <ScholarshipExamSection />
         <ProgramsSection
           onSelectProgram={handleSelectProgramAndScroll}
           onOpenQuiz={() => setQuizOpen(true)}
