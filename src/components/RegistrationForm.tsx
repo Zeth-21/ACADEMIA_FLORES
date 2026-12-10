@@ -43,6 +43,7 @@ import {
   SubmitResult,
 } from "@/lib/submitInscripcion";
 import { getStoredLeadSource, trackLeadConversion } from "@/lib/analytics";
+import { SantaHat, SnowCapEdge } from "./ChristmasDecor";
 
 const DRAFT_KEY = "flores_inscripcion_borrador_v1";
 
@@ -1502,8 +1503,9 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                     <button
                       type="button"
                       onClick={handleNextStep}
-                      className="btn-gold ml-auto"
+                      className="btn-gold relative ml-auto"
                     >
+                      <SantaHat className="absolute -top-3.5 -right-2 h-7 w-7 rotate-12" />
                       Siguiente paso
                       <ArrowRight className="h-4 w-4" />
                     </button>
@@ -1511,8 +1513,9 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn-gold ml-auto disabled:cursor-not-allowed disabled:opacity-70"
+                      className="btn-gold relative ml-auto disabled:cursor-not-allowed disabled:opacity-70"
                     >
+                      <SantaHat className="absolute -top-3.5 -right-2 h-7 w-7 rotate-12" />
                       {isSubmitting ? (
                         <>
                           <Loader2 className="h-5 w-5 animate-spin" />
@@ -1534,7 +1537,8 @@ export function RegistrationForm({ externalProgram }: RegistrationFormProps) {
           {/* PANEL LATERAL DE RESUMEN Y CALCULADORA (STICKY EN ESCRITORIO) */}
           <aside className="hidden lg:col-span-4 lg:block lg:sticky lg:top-24">
             <div className="card-poster overflow-hidden">
-              <div className="bg-guinda p-5 text-crema">
+              <div className="relative bg-guinda p-5 pt-7 text-crema">
+                <SnowCapEdge className="absolute left-0 top-0" />
                 <div className="flex items-center gap-2 text-dorado">
                   <Calculator className="h-5 w-5" aria-hidden="true" />
                   <span className="font-display text-sm font-bold uppercase tracking-wider">

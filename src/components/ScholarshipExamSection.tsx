@@ -29,7 +29,12 @@ import {
 import { buildWhatsAppUrl, siteConfig, withBasePath } from "@/config/siteConfig";
 import { BecaPayload, submitBeca, SubmitResult } from "@/lib/submitInscripcion";
 import { getStoredLeadSource, trackLeadConversion } from "@/lib/analytics";
-import { ChristmasLightsGarland } from "./ChristmasDecor";
+import {
+  ChristmasLightsGarland,
+  ReindeerAccent,
+  SantaHat,
+  SnowCapEdge,
+} from "./ChristmasDecor";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 const BECAS_SEDES = [
@@ -168,10 +173,11 @@ export function ScholarshipExamSection() {
       <ChristmasLightsGarland className="relative z-10" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pt-6 pb-16 sm:px-6 sm:pb-24 lg:px-8">
-        {/* Encabezado festivo navideño (sin mención textual a Pluz) */}
-        <div className="mx-auto max-w-4xl text-center">
+        {/* Encabezado festivo navideño con Papá Noel (sin mención textual a Pluz) */}
+        <div className="relative mx-auto max-w-4xl text-center">
           <div className="mb-3 inline-flex flex-wrap items-center justify-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-rojo-afiche px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-crema ring-2 ring-dorado/80 shadow-md">
+            <span className="relative inline-flex items-center gap-1.5 rounded-full bg-rojo-afiche px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-crema ring-2 ring-dorado/80 shadow-md">
+              <SantaHat className="absolute -top-4 -left-3 h-7 w-7 -rotate-12" />
               <Gift className="h-4 w-4 text-dorado" aria-hidden="true" />
               Especial de Navidad · Sábado 19 de Diciembre
             </span>
@@ -181,13 +187,31 @@ export function ScholarshipExamSection() {
             </span>
           </div>
 
-          <h2
-            className="font-display font-bold uppercase leading-[1.06] tracking-tight text-crema"
-            style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
-          >
-            Examen de Becas por{" "}
-            <span className="text-dorado">Navidad</span>
-          </h2>
+          <div className="flex flex-col items-center justify-center gap-4 md:flex-row">
+            <motion.img
+              src={withBasePath("/img/navidad-papanoel.webp")}
+              alt="Papá Noel celebrando el Examen de Becas por Navidad"
+              loading="lazy"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="h-28 w-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] sm:h-32"
+            />
+            <div className="text-center md:text-left">
+              <h2
+                className="font-display font-bold uppercase leading-[1.06] tracking-tight text-crema"
+                style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
+              >
+                Examen de Becas por{" "}
+                <span className="text-dorado">Navidad</span>
+              </h2>
+              <div className="mt-1.5 flex items-center justify-center gap-2 text-dorado/90 md:justify-start">
+                <ReindeerAccent className="h-8 w-16" />
+                <span className="text-xs font-extrabold uppercase tracking-wider text-dorado-soft">
+                  36 becas en 4 sedes de Ayacucho
+                </span>
+              </div>
+            </div>
+          </div>
 
           <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-crema/90 sm:text-lg">
             <strong className="text-dorado">
@@ -308,8 +332,9 @@ export function ScholarshipExamSection() {
           {/* Columna derecha: FORMULARIO EXCLUSIVO PARA EL EXAMEN DE BECAS */}
           <div id="form-becas" className="lg:col-span-6 lg:sticky lg:top-24">
             <div className="card-poster paper-texture overflow-hidden text-tinta dark:text-crema">
-              {/* Cabecera roja/guinda navideña diferenciadora */}
-              <div className="relative bg-gradient-to-r from-rojo-afiche via-guinda to-rojo-afiche p-6 text-crema">
+              {/* Cabecera roja/guinda navideña diferenciadora con borde de nieve */}
+              <div className="relative bg-gradient-to-r from-rojo-afiche via-guinda to-rojo-afiche p-6 pt-7 text-crema">
+                <SnowCapEdge className="absolute left-0 top-0" />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-dorado px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-tinta">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -549,8 +574,9 @@ export function ScholarshipExamSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn-gold w-full disabled:cursor-not-allowed disabled:opacity-70"
+                  className="btn-gold relative w-full disabled:cursor-not-allowed disabled:opacity-70"
                 >
+                  <SantaHat className="absolute -top-4 -right-1 h-8 w-8 rotate-12" />
                   {isSubmitting ? (
                     <>
                       <Loader2 className="h-5 w-5 animate-spin" />

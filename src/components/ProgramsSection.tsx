@@ -11,7 +11,13 @@ import {
   Sparkles,
   Tag,
 } from "lucide-react";
-import { ProgramConfig, ProgramId, siteConfig } from "@/config/siteConfig";
+import {
+  ProgramConfig,
+  ProgramId,
+  siteConfig,
+  withBasePath,
+} from "@/config/siteConfig";
+import { SantaHat, SnowCapEdge } from "./ChristmasDecor";
 
 interface ProgramsSectionProps {
   onSelectProgram: (programId: ProgramId) => void;
@@ -66,8 +72,9 @@ function ProgramCard({
         className="tape-red -top-2.5 left-1/2 -translate-x-1/2 -rotate-2"
       />
 
-      {/* Cabecera */}
-      <div className={`rounded-t-[14px] p-6 pt-7 ${headerBg}`}>
+      {/* Cabecera con nieve acumulada */}
+      <div className={`relative overflow-hidden rounded-t-[14px] p-6 pt-8 ${headerBg}`}>
+        <SnowCapEdge className="absolute left-0 top-0 opacity-90" />
         <span className="inline-flex items-center gap-1.5 rounded-full bg-dorado px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-tinta">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           {program.badge}
@@ -148,8 +155,9 @@ function ProgramCard({
           <button
             type="button"
             onClick={() => onSelectProgram(program.id)}
-            className="btn-gold w-full"
+            className="btn-gold relative w-full"
           >
+            <SantaHat className="absolute -top-3.5 -left-1.5 h-7 w-7 -rotate-12" />
             Inscribirme en {program.shortName}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -166,21 +174,44 @@ export function ProgramsSection({
   return (
     <section id="programas" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full bg-guinda px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-dorado">
-            Oferta académica · {siteConfig.brand.cycleName}
-          </span>
-          <h2
-            className="mt-3 font-display font-bold uppercase tracking-tight text-guinda dark:text-crema"
-            style={{ fontSize: "clamp(32px, 4.5vw, 48px)" }}
-          >
-            Elige el programa para tu meta
-          </h2>
-          <p className="mt-3 text-base text-tinta-secundaria dark:text-crema/80 sm:text-lg">
-            Tres rutas diseñadas para potenciar tu rendimiento académico en
-            Ayacucho. Al elegir tu programa, el formulario se adapta
-            automáticamente.
-          </p>
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="flex flex-col items-center justify-center gap-4 md:flex-row">
+            <div className="text-center md:text-left">
+              <span className="relative inline-block rounded-full bg-guinda px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-dorado">
+                <SantaHat className="absolute -top-3.5 -left-3 h-6 w-6 -rotate-12" />
+                Oferta académica · {siteConfig.brand.cycleName}
+              </span>
+              <h2
+                className="mt-3 font-display font-bold uppercase tracking-tight text-guinda dark:text-crema"
+                style={{ fontSize: "clamp(32px, 4.5vw, 48px)" }}
+              >
+                Elige el programa para tu meta
+              </h2>
+              <p className="mt-3 text-base text-tinta-secundaria dark:text-crema/80 sm:text-lg">
+                Tres rutas diseñadas para potenciar tu rendimiento académico en
+                Ayacucho. Al elegir tu programa, el formulario se adapta
+                automáticamente.
+              </p>
+            </div>
+
+            {/* El Grinch divertido cuidando las vacantes */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="flex shrink-0 flex-col items-center"
+            >
+              <span className="mb-1 rounded-full bg-rojo-afiche px-3 py-1 text-[11px] font-extrabold text-crema shadow-sm">
+                ¡Que el Grinch no se robe tu vacante!
+              </span>
+              <img
+                src={withBasePath("/img/navidad-grinch.webp")}
+                alt="El Grinch con gorro de Navidad invitándote a reservar tu vacante"
+                loading="lazy"
+                className="h-32 w-auto drop-shadow-lg sm:h-36"
+              />
+            </motion.div>
+          </div>
 
           {/* Disparador del mini-test vocacional */}
           <div className="mt-6">

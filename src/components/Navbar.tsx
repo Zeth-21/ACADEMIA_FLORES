@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, ArrowRight, Phone } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
+import { SantaHat } from "./ChristmasDecor";
 
 const NAV_LINKS = [
   { href: "#examen-becas", label: "Examen de Becas", highlight: true },
@@ -55,18 +56,21 @@ export function Navbar() {
         aria-label="Navegación principal"
         className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8"
       >
-        {/* Logo */}
+        {/* Logo con gorrito de Navidad */}
         <a
           href="#inicio"
           className="group flex items-center gap-3 focus-visible:outline-dorado"
         >
-          <img
-            src={siteConfig.brand.logo}
-            alt={`Logo ${siteConfig.brand.name}`}
-            width={48}
-            height={48}
-            className="h-11 w-11 rounded-full bg-white p-0.5 shadow-md ring-2 ring-dorado transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12"
-          />
+          <div className="relative">
+            <SantaHat className="absolute -top-3.5 -left-2 z-10 h-7 w-7 -rotate-12" />
+            <img
+              src={siteConfig.brand.logo}
+              alt={`Logo ${siteConfig.brand.name}`}
+              width={48}
+              height={48}
+              className="h-11 w-11 rounded-full bg-white p-0.5 shadow-md ring-2 ring-dorado transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12"
+            />
+          </div>
           <div className="leading-tight">
             <span className="block font-display text-lg font-bold uppercase tracking-wide text-crema sm:text-xl">
               Academia <span className="text-dorado">Flores</span>
@@ -95,12 +99,13 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* CTA escritorio + botón móvil */}
+        {/* CTA escritorio con gorrito de Navidad + botón móvil */}
         <div className="flex items-center gap-2.5">
           <a
             href="#inscripcion"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-dorado px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-tinta shadow-pill-gold transition-all hover:bg-dorado-soft active:translate-y-0.5 active:shadow-pill-gold-active"
+            className="relative hidden sm:inline-flex items-center gap-1.5 rounded-full bg-dorado px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-tinta shadow-pill-gold transition-all hover:bg-dorado-soft active:translate-y-0.5 active:shadow-pill-gold-active"
           >
+            <SantaHat className="absolute -top-3.5 -right-2 h-6 w-6 rotate-12" />
             Inscríbete
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>

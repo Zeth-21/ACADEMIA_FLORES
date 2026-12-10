@@ -10,6 +10,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig, withBasePath } from "@/config/siteConfig";
+import {
+  ChristmasLightsGarland,
+  ReindeerAccent,
+  SantaHat,
+} from "./ChristmasDecor";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 export function FinalCtaFooter() {
@@ -40,21 +45,27 @@ export function FinalCtaFooter() {
         />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-24 lg:px-8">
-          <span className="inline-block rounded-full bg-dorado px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-tinta">
-            {siteConfig.brand.cycleName} · Ayacucho
-          </span>
+          <ChristmasLightsGarland className="mb-4" />
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <ReindeerAccent className="h-10 w-20 text-dorado" />
+            <span className="inline-block rounded-full bg-dorado px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-tinta">
+              {siteConfig.brand.cycleName} · Ayacucho
+            </span>
+          </div>
           <h2
-            className="mt-4 font-display font-bold uppercase tracking-tight text-crema"
+            className="mt-3 font-display font-bold uppercase tracking-tight text-crema"
             style={{ fontSize: "clamp(34px, 5vw, 56px)" }}
           >
             Tu ingreso empieza hoy
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-base text-crema/90 sm:text-lg">
             Asegura tu vacante en menos de 2 minutos y recibe tu código de
-            inscripción al instante. ¡Te esperamos, futuro cachimbo!
+            inscripción al instante. ¡Te esperamos, futuro cachimbo! ¡Felices
+            Fiestas!
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href="#inscripcion" className="btn-gold">
+            <a href="#inscripcion" className="btn-gold relative">
+              <SantaHat className="absolute -top-4 -left-2 h-8 w-8 -rotate-12" />
               Inscribirme ahora
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </a>

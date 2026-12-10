@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { siteConfig, withBasePath } from "@/config/siteConfig";
+import { ReindeerAccent, SantaHat } from "./ChristmasDecor";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 function AnimatedCounter({
@@ -226,22 +227,31 @@ export function HeroSection() {
               </span>
             </motion.div>
 
-            {/* Botones CTA */}
+            {/* Botones CTA con gorrito de Navidad */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.28 }}
               className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
             >
-              <a href="#inscripcion" className="btn-gold text-center">
+              <a href="#inscripcion" className="btn-gold relative text-center">
+                <SantaHat className="absolute -top-4 -left-2.5 h-8 w-8 -rotate-12" />
                 Inscribirme ahora
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </a>
-              <a href="#programas" className="btn-outline-cream text-center">
+              <a href="#programas" className="btn-outline-cream relative text-center">
                 <BookOpen className="h-5 w-5" aria-hidden="true" />
                 Ir a programas
               </a>
             </motion.div>
+
+            {/* Detalle navideño sutil de reno */}
+            <div className="mt-4 hidden items-center gap-2 text-dorado/80 sm:flex">
+              <ReindeerAccent className="h-10 w-20 text-dorado/85" />
+              <span className="text-xs font-bold tracking-wide text-dorado-soft/90">
+                Edición Navideña · ¡Felices Fiestas, futuro cachimbo!
+              </span>
+            </div>
           </div>
 
           {/* Columna derecha: Tarjeta afiche con logo + afiche oficial */}
