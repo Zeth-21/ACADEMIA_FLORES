@@ -10,7 +10,11 @@ import {
   Users,
 } from "lucide-react";
 import { siteConfig, withBasePath } from "@/config/siteConfig";
-import { ChristmasLightsGarland } from "./ChristmasDecor";
+import {
+  ChristmasLightsGarland,
+  SantaHat,
+  SnowCapEdge,
+} from "./ChristmasDecor";
 import { TornPaperEdge } from "./TornPaperEdge";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -78,31 +82,54 @@ export function WhyFloresSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {siteConfig.benefits.map((benefit, index) => {
             const Icon = ICON_MAP[benefit.icon] || ShieldCheck;
             return (
-              <motion.div
+              <motion.article
                 key={benefit.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.07 }}
-                className="group rounded-2xl border-2 border-dorado/25 bg-guinda-dark/80 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-dorado hover:shadow-brutal-gold-sm"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border-2 border-dorado/35 bg-guinda-dark/90 shadow-lg transition-all duration-200 hover:-translate-y-1.5 hover:border-dorado hover:shadow-brutal-gold-sm"
               >
-                <motion.div
-                  whileHover={{ rotate: -6, scale: 1.08 }}
-                  className="mb-4 inline-flex h-13 w-13 items-center justify-center rounded-xl bg-dorado p-3 text-tinta shadow-md"
-                >
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </motion.div>
-                <h3 className="font-display text-xl font-bold uppercase tracking-wide text-crema">
-                  {benefit.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-crema/85 sm:text-[15px]">
-                  {benefit.description}
-                </p>
-              </motion.div>
+                {/* Borde de nieve navideña sobre cada tarjeta */}
+                <SnowCapEdge className="absolute left-0 top-0 z-20 opacity-95" />
+
+                {/* Imagen 4:3 de la tarjeta */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-guinda-deep">
+                  <img
+                    src={benefit.image}
+                    alt={benefit.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-guinda-dark/95 to-transparent"
+                  />
+
+                  {/* Ícono dorado con gorrito de Navidad */}
+                  <motion.div
+                    whileHover={{ rotate: -6, scale: 1.08 }}
+                    className="absolute bottom-2.5 left-4 z-10 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-dorado p-2.5 text-tinta shadow-lg ring-2 ring-guinda-dark"
+                  >
+                    <SantaHat className="absolute -top-3.5 -left-2 h-6 w-6 -rotate-12" />
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </motion.div>
+                </div>
+
+                {/* Texto del cuadro */}
+                <div className="flex flex-1 flex-col p-5 pt-3">
+                  <h3 className="font-display text-xl font-bold uppercase tracking-wide text-crema group-hover:text-dorado transition-colors">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-crema/85 sm:text-[15px]">
+                    {benefit.description}
+                  </p>
+                </div>
+              </motion.article>
             );
           })}
         </div>

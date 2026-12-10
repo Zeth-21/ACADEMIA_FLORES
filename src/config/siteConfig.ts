@@ -253,41 +253,47 @@ export const siteConfig = {
     },
   ] as ProgramConfig[],
 
-  // Beneficios "¿Por qué Academia Flores?"
+  // Beneficios "¿Por qué Academia Flores?" (con imágenes 4:3 en WebP)
   benefits: [
     {
       icon: "clipboard-check",
       title: "Simulacros tipo admisión",
+      image: withBasePath("/img/beneficio-simulacros.webp"),
       description:
         "Evaluaciones periódicas con estructura, tiempo y nivel real de examen UNSCH y COAR para medir tu avance cada semana.",
     },
     {
       icon: "laptop",
       title: "Sistema Académico en todos los programas",
+      image: withBasePath("/img/beneficio-sistema.webp"),
       description:
         "Todos los programas incluyen acceso a nuestro Sistema Académico con material de estudio, resultados de evaluaciones y seguimiento continuo.",
     },
     {
       icon: "message-square-heart",
       title: "Seguimiento para padres en el sistema",
+      image: withBasePath("/img/beneficio-padres.webp"),
       description:
         "Los padres y apoderados pueden consultar en cualquier momento las notas, asistencia y avance académico de sus hijos directamente desde nuestro Sistema Académico.",
     },
     {
       icon: "users",
       title: "Plana de 21 docentes especialistas",
+      image: withBasePath("/img/beneficio-docentes.webp"),
       description:
         "Profesores con amplia experiencia en preparación preuniversitaria y escolar en ciencias, letras y aptitud académica.",
     },
     {
       icon: "shield-check",
       title: "Autorizada por la DREA",
+      image: withBasePath("/img/beneficio-drea.webp"),
       description:
         "Respaldo institucional con Resolución Directoral Regional R.D.R. N.° 373-2025 en Ayacucho.",
     },
     {
       icon: "trending-up",
       title: "Seguimiento académico continuo",
+      image: withBasePath("/img/beneficio-seguimiento.webp"),
       description:
         "Orientación constante por áreas académicas, refuerzo en puntos débiles y disciplina positiva para alcanzar tu vacante.",
     },
