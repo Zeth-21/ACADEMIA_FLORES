@@ -7,6 +7,7 @@ import { AnnouncementBar } from "./AnnouncementBar";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { ScholarshipExamSection } from "./ScholarshipExamSection";
+import { AllianceSection } from "./AllianceSection";
 import { SnowfallOverlay, WalkingSanta } from "./ChristmasDecor";
 import { ProgramsSection } from "./ProgramsSection";
 import { WhyFloresSection } from "./WhyFloresSection";
@@ -47,6 +48,7 @@ export function LandingPageClient() {
       <main className="flex-1">
         <HeroSection />
         <ScholarshipExamSection />
+        <AllianceSection />
         <ProgramsSection
           onSelectProgram={handleSelectProgramAndScroll}
           onOpenQuiz={() => setQuizOpen(true)}
