@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, ArrowRight, Phone } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
+import { siteConfig, withBasePath } from "@/config/siteConfig";
 import { SantaHat } from "./ChristmasDecor";
 
 const NAV_LINKS = [
@@ -56,12 +56,12 @@ export function Navbar() {
         aria-label="Navegación principal"
         className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8"
       >
-        {/* Logo con gorrito de Navidad */}
+        {/* Logos Flores + texto con eslogan sutil + Logo Pluz con gorritos de Navidad */}
         <a
           href="#inicio"
-          className="group flex items-center gap-3 focus-visible:outline-dorado"
+          className="group flex items-center gap-2.5 sm:gap-3 focus-visible:outline-dorado"
         >
-          <div className="relative">
+          <div className="relative shrink-0">
             <SantaHat className="absolute -top-3.5 -left-2 z-10 h-7 w-7 -rotate-12" />
             <img
               src={siteConfig.brand.logo}
@@ -75,9 +75,22 @@ export function Navbar() {
             <span className="block font-display text-lg font-bold uppercase tracking-wide text-crema sm:text-xl">
               Academia <span className="text-dorado">Flores</span>
             </span>
-            <span className="hidden text-[11px] font-semibold tracking-wider text-crema/80 sm:block">
+            <span className="hidden text-[10px] font-semibold tracking-wider text-crema/80 sm:block">
               {siteConfig.brand.resolution}
             </span>
+            <span className="hidden text-[10px] italic tracking-wide text-dorado-soft/90 sm:block">
+              «{siteConfig.brand.slogan}»
+            </span>
+          </div>
+          <div className="relative shrink-0">
+            <SantaHat className="absolute -top-3.5 -right-2 z-10 h-7 w-7 rotate-12" />
+            <img
+              src={withBasePath("/img/logo-pluz.webp")}
+              alt="Logo Pluz Academias"
+              width={48}
+              height={48}
+              className="h-11 w-11 rounded-full bg-white p-0.5 shadow-md ring-2 ring-dorado transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12"
+            />
           </div>
         </a>
 
