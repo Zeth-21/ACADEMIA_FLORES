@@ -35,8 +35,8 @@ jobs:
 
       - name: Build static site (out/)
         env:
-          NEXT_PUBLIC_BASE_PATH: /ACADEMIA_FLORES
-          NEXT_PUBLIC_SITE_URL: https://zeth-21.github.io/ACADEMIA_FLORES
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://academiafloresayacucho.com
           NEXT_PUBLIC_APPS_SCRIPT_URL: ${{ secrets.NEXT_PUBLIC_APPS_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycby7PgagEJeMExmgIqy3cQIdsiui_jx1cG3L4FIRudPlllolBEMgfRj3kjm6P6_7ASuw/exec' }}
           NEXT_PUBLIC_GA4_ID: ${{ secrets.NEXT_PUBLIC_GA4_ID }}
           NEXT_PUBLIC_META_PIXEL_ID: ${{ secrets.NEXT_PUBLIC_META_PIXEL_ID }}
