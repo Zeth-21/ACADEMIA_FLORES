@@ -49,6 +49,9 @@ export interface BecaPayload {
   website?: string;
 }
 
+const DEFAULT_APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycby7PgagEJeMExmgIqy3cQIdsiui_jx1cG3L4FIRudPlllolBEMgfRj3kjm6P6_7ASuw/exec";
+
 function generateLocalBecaCode(): string {
   const num = Math.floor(1000 + Math.random() * 9000);
   return `BECA-2026-${num}`;
@@ -69,7 +72,8 @@ export async function submitBeca(data: BecaPayload): Promise<SubmitResult> {
     };
   }
 
-  const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim();
+  const endpoint =
+    process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim() || DEFAULT_APPS_SCRIPT_URL;
   if (!endpoint) {
     await new Promise((resolve) => setTimeout(resolve, 700));
     return {
@@ -181,7 +185,8 @@ export async function submitInscripcion(
     };
   }
 
-  const endpoint = process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim();
+  const endpoint =
+    process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim() || DEFAULT_APPS_SCRIPT_URL;
 
   // Si aún no se configuró la URL de Google Apps Script, funciona en modo demo seguro
   if (!endpoint) {
