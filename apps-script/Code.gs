@@ -13,12 +13,12 @@
  * - Opcional: envía aviso por correo a la academia y confirmación al estudiante.
  */
 
-// ====== CONFIGURACIÓN OPCIONAL DE CORREOS ======
+// ====== CONFIGURACIÓN DE RESGUARDO POR CORREO ======
 var CONFIG = {
   ZONA_HORARIA: "America/Lima",
-  ENVIAR_CORREO_ACADEMIA: false, // Cambiar a true cuando pongas tu correo
-  CORREO_ACADEMIA: "admision@academiaflores.edu.pe",
-  ENVIAR_CORREO_ESTUDIANTE: false, // Cambiar a true si deseas confirmación automática al estudiante
+  ENVIAR_CORREO_ACADEMIA: true, // Activado: envía copia de respaldo de cada inscripción al correo
+  CORREO_ACADEMIA: "", // Si se deja vacío "", usa automáticamente el Gmail dueño de este Google Sheets
+  ENVIAR_CORREO_ESTUDIANTE: false,
   PREFIJO_CODIGO: "FLO-2027-",
   PREFIJO_BECA: "BECA-2026-",
 };
@@ -424,45 +424,41 @@ function generarCodigoBecaSecuencial() {
 }
 
 /**
- * Envío opcional de correos vía MailApp.
+ * Envío automático de copia de respaldo por correo vía MailApp.
+ * Si CONFIG.CORREO_ACADEMIA está vacío, usa automáticamente el Gmail dueño del Google Sheets.
  */
 function enviarNotificaciones(codigo, p) {
-  if (CONFIG.ENVIAR_CORREO_ACADEMIA && CONFIG.CORREO_ACADEMIA) {
+  if (CONFIG.ENVIAR_CORREO_ACADEMIA) {
     try {
-      MailApp.sendEmail({
-        to: CONFIG.CORREO_ACADEMIA,
-        subject: "Nueva inscripción " + codigo + " · " + (p.programaNombre || p.programa),
-        body:
-          "Nueva inscripción registrada en la landing Verano 2027:\n\n" +
-          "Código: " + codigo + "\n" +
-          "Programa: " + (p.programaNombre || p.programa) + "\n" +
-          "Estudiante: " + p.nombresCompletos + " (DNI: " + p.dniEstudiante + ")\n" +
-          "Celular: " + p.telefonoEstudiante + "\n" +
-          "Sede: " + p.sedePreferencia + "\n" +
-          "Apoderado: " + p.apoderadoNombres + " (" + p.apoderadoCelular + ")\n" +
-          "Inversión estimada: " + p.precioCalculado + "\n",
-      });
-    } catch (e) {
-      // No interrumpir el registro si falla el correo
-    }
-  }
+      var destinatario =
+        (CONFIG.CORREO_ACADEMIA && CONFIG.CORREO_ACADEMIA.trim()) ||
+        Session.getEffectiveUser().getEmail();
+      if (!destinatario) return;
 
-  if (CONFIG.ENVIAR_CORREO_ESTUDIANTE && p.correoElectronico) {
-    try {
+      var programaTitulo = p.programaNombre || p.programa || "Inscripción";
       MailApp.sendEmail({
-        to: p.correoElectronico,
-        subject: "Confirmación de preinscripción " + codigo + " · Academia Flores",
+        to: destinatario,
+        subject: "[Respaldo] " + codigo + " · " + programaTitulo + " · " + (p.nombresCompletos || ""),
         body:
-          "Hola " + p.nombresCompletos + ",\n\n" +
-          "Hemos recibido tu preinscripción al Ciclo Verano 2027 de Academia Preuniversitaria Flores.\n\n" +
-          "• Código de inscripción: " + codigo + "\n" +
-          "• Programa: " + (p.programaNombre || p.programa) + "\n" +
-          "• Sede: " + p.sedePreferencia + "\n" +
-          "• Inversión estimada: " + p.precioCalculado + "\n\n" +
-          "¡Te esperamos! Donde tu talento florece.",
+          "RESPALDO AUTOMÁTICO DE INSCRIPCIÓN — ACADEMIA PREUNIVERSITARIA FLORES\n" +
+          "====================================================================\n\n" +
+          "• Código: " + codigo + "\n" +
+          "• Programa: " + programaTitulo + "\n" +
+          "• Estudiante: " + (p.nombresCompletos || "") + "\n" +
+          "• DNI / CE: " + (p.dniEstudiante || "") + "\n" +
+          "• Celular / WhatsApp: " + (p.telefonoEstudiante || "") + "\n" +
+          "• Grado / Condición: " + (p.grado || "") + "\n" +
+          "• Colegio: " + (p.colegio || "") + "\n" +
+          "• Sede elegida: " + (p.sedePreferencia || "") + "\n" +
+          "• ¿Exalumno?: " + (p.esExalumno || "No") + "\n" +
+          "• Apoderado: " + (p.apoderadoNombres || "—") + " | Cel: " + (p.apoderadoCelular || "—") + "\n" +
+          "• Inversión / Derecho: " + (p.precioCalculado || "") + "\n" +
+          "• Descuento: " + (p.descuentoAplicado || "Ninguno") + "\n" +
+          "• Origen (UTM): " + (p.origenLead || "directo") + "\n\n" +
+          "Este correo sirve como copia de seguridad automática adicional a tu Google Sheets.",
       });
     } catch (e) {
-      // No interrumpir el registro si falla el correo
+      // No interrumpir el registro en Sheets si falla el envío de correo
     }
   }
 }

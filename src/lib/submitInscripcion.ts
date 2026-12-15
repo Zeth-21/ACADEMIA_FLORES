@@ -49,38 +49,107 @@ export interface BecaPayload {
   website?: string;
 }
 
+export interface SubmitResult {
+  ok: boolean;
+  codigoInscripcion: string;
+  mode: "cloud" | "demo";
+  message?: string;
+}
+
 const DEFAULT_APPS_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycby7PgagEJeMExmgIqy3cQIdsiui_jx1cG3L4FIRudPlllolBEMgfRj3kjm6P6_7ASuw/exec";
 
-function generateLocalBecaCode(): string {
-  const num = Math.floor(1000 + Math.random() * 9000);
-  return `BECA-2026-${num}`;
+function getEndpoint(): string {
+  return (
+    process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim() || DEFAULT_APPS_SCRIPT_URL
+  );
+}
+
+/**
+ * Envía el POST a Google Apps Script con reintento automático (hasta 2 intentos)
+ * ante fallos de red o mala señal 4G. Nunca finge éxito si Google Sheets no confirma ok: true.
+ */
+async function postWithRetry(
+  params: URLSearchParams,
+  maxAttempts = 2
+): Promise<{ codigo: string; message?: string }> {
+  const endpoint = getEndpoint();
+  let lastError: Error | null = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 16000);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        },
+        body: params.toString(),
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeout);
+
+      if (!response.ok) {
+        throw new Error(`Error del servidor (${response.status})`);
+      }
+
+      const json = (await response.json()) as {
+        ok?: boolean;
+        status?: string;
+        codigo?: string;
+        message?: string;
+      };
+
+      if (json.ok !== true || json.status === "error" || !json.codigo) {
+        throw new Error(
+          json.message ||
+            "No pudimos confirmar el guardado en la hoja de cálculo. Intenta nuevamente."
+        );
+      }
+
+      return {
+        codigo: json.codigo,
+        message: json.message,
+      };
+    } catch (error) {
+      clearTimeout(timeout);
+      if (error instanceof DOMException && error.name === "AbortError") {
+        lastError = new Error(
+          "La conexión tardó demasiado. Verifica tu señal de internet e inténtalo nuevamente."
+        );
+      } else {
+        lastError =
+          error instanceof Error
+            ? error
+            : new Error("Ocurrió un error al guardar tu inscripción.");
+      }
+
+      // Esperar brevemente antes del reintento automático
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+      }
+    }
+  }
+
+  throw (
+    lastError ||
+    new Error(
+      "No se pudo conectar con el servidor de inscripciones. Por favor presiona Reintentar."
+    )
+  );
 }
 
 /**
  * Envío exclusivo para el Examen de Becas por Navidad (Sábado 19 de diciembre · S/ 1.00).
- * Envía a Google Apps Script con programa="examen_becas". Si el Apps Script aún no fue
- * actualizado a la versión con pestaña Examen_Becas, retorna un código seguro para
- * confirmar de inmediato por WhatsApp sin perder al postulante.
+ * Sin modo demo silencioso: requiere confirmación real de Google Sheets.
  */
 export async function submitBeca(data: BecaPayload): Promise<SubmitResult> {
+  // Honeypot anti-spam
   if (data.website && data.website.trim().length > 0) {
-    return {
-      ok: true,
-      codigoInscripcion: generateLocalBecaCode(),
-      mode: "demo",
-    };
-  }
-
-  const endpoint =
-    process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim() || DEFAULT_APPS_SCRIPT_URL;
-  if (!endpoint) {
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    return {
-      ok: true,
-      codigoInscripcion: generateLocalBecaCode(),
-      mode: "demo",
-    };
+    return { ok: true, codigoInscripcion: "BECA-2026-0000", mode: "cloud" };
   }
 
   const params = new URLSearchParams({
@@ -98,109 +167,27 @@ export async function submitBeca(data: BecaPayload): Promise<SubmitResult> {
     website: data.website || "",
   });
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-      },
-      body: params.toString(),
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-
-    if (!response.ok) {
-      throw new Error(`Error del servidor (${response.status})`);
-    }
-
-    const json = (await response.json()) as {
-      ok?: boolean;
-      codigo?: string;
-      message?: string;
-    };
-
-    if (json.ok === false) {
-      // Si el Apps Script antiguo aún no tiene habilitada la pestaña Examen_Becas,
-      // permitimos completar vía WhatsApp sin bloquear al postulante.
-      if (json.message && json.message.toLowerCase().includes("programa")) {
-        return {
-          ok: true,
-          codigoInscripcion: generateLocalBecaCode(),
-          mode: "demo",
-          message:
-            "Tu código está listo. Envía tu comprobante de S/ 1.00 por WhatsApp para finalizar tu registro.",
-        };
-      }
-      throw new Error(json.message || "No se pudo registrar tu inscripción.");
-    }
-
-    return {
-      ok: true,
-      codigoInscripcion: json.codigo || generateLocalBecaCode(),
-      mode: "cloud",
-      message: json.message,
-    };
-  } catch (error) {
-    clearTimeout(timeout);
-    if (error instanceof DOMException && error.name === "AbortError") {
-      throw new Error(
-        "La conexión tardó demasiado. Verifica tu señal e inténtalo nuevamente."
-      );
-    }
-    throw error instanceof Error
-      ? error
-      : new Error("Ocurrió un error al enviar tu inscripción al Examen de Becas.");
-  }
-}
-
-export interface SubmitResult {
-  ok: boolean;
-  codigoInscripcion: string;
-  mode: "cloud" | "demo";
-  message?: string;
-}
-
-function generateLocalCode(): string {
-  const num = Math.floor(1000 + Math.random() * 9000);
-  return `FLO-2027-${num}`;
+  const saved = await postWithRetry(params, 2);
+  return {
+    ok: true,
+    codigoInscripcion: saved.codigo,
+    mode: "cloud",
+    message: saved.message,
+  };
 }
 
 /**
- * Función desacoplada para enviar la inscripción al backend en la nube.
- * Por defecto usa Google Apps Script (Google Sheets), pero puedes reemplazar
- * únicamente este archivo si en el futuro migras a Supabase, Airtable o Power Automate.
+ * Envío para los programas del Ciclo Verano 2027 (Preuniversitario, Escolar y COAR).
+ * Sin modo demo silencioso: requiere confirmación real de Google Sheets.
  */
 export async function submitInscripcion(
   data: InscripcionPayload
 ): Promise<SubmitResult> {
-  // Honeypot check en cliente
+  // Honeypot anti-spam
   if (data.website && data.website.trim().length > 0) {
-    return {
-      ok: true,
-      codigoInscripcion: generateLocalCode(),
-      mode: "demo",
-    };
+    return { ok: true, codigoInscripcion: "FLO-2027-0000", mode: "cloud" };
   }
 
-  const endpoint =
-    process.env.NEXT_PUBLIC_APPS_SCRIPT_URL?.trim() || DEFAULT_APPS_SCRIPT_URL;
-
-  // Si aún no se configuró la URL de Google Apps Script, funciona en modo demo seguro
-  if (!endpoint) {
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    return {
-      ok: true,
-      codigoInscripcion: generateLocalCode(),
-      mode: "demo",
-      message:
-        "Modo de prueba local: configura NEXT_PUBLIC_APPS_SCRIPT_URL en .env.local para guardar en tu Google Sheets.",
-    };
-  }
-
-  // Serializamos como URLSearchParams para evitar preflight CORS en Google Apps Script
   const params = new URLSearchParams();
   Object.entries(data).forEach(([key, value]) => {
     if (value !== undefined && value !== null) {
@@ -208,51 +195,11 @@ export async function submitInscripcion(
     }
   });
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-      },
-      body: params.toString(),
-      signal: controller.signal,
-    });
-
-    clearTimeout(timeout);
-
-    if (!response.ok) {
-      throw new Error(`Error del servidor (${response.status})`);
-    }
-
-    const json = (await response.json()) as {
-      ok?: boolean;
-      status?: string;
-      codigo?: string;
-      message?: string;
-    };
-
-    if (json.ok === false || json.status === "error") {
-      throw new Error(json.message || "No se pudo registrar la inscripción.");
-    }
-
-    return {
-      ok: true,
-      codigoInscripcion: json.codigo || generateLocalCode(),
-      mode: "cloud",
-      message: json.message,
-    };
-  } catch (error) {
-    clearTimeout(timeout);
-    if (error instanceof DOMException && error.name === "AbortError") {
-      throw new Error(
-        "La conexión tardó demasiado. Verifica tu señal e inténtalo nuevamente."
-      );
-    }
-    throw error instanceof Error
-      ? error
-      : new Error("Ocurrió un error al enviar tu inscripción.");
-  }
+  const saved = await postWithRetry(params, 2);
+  return {
+    ok: true,
+    codigoInscripcion: saved.codigo,
+    mode: "cloud",
+    message: saved.message,
+  };
 }
