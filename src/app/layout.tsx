@@ -4,7 +4,7 @@ import { siteConfig, withBasePath } from "@/config/siteConfig";
 import "./globals.css";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://academiaflores.edu.pe";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://academiafloresayacucho.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,10 +36,11 @@ export const metadata: Metadata = {
       "Donde tu talento florece. Inscripciones abiertas Preuniversitario, Escolar y COAR en Ayacucho. Descuento S/ 50 para exalumnos hasta el 27 de diciembre.",
     images: [
       {
-        url: withBasePath("/img/ingresantes-2027.webp"),
+        url: `${siteUrl}${withBasePath("/img/og-portada.jpg")}`,
         width: 1200,
         height: 630,
-        alt: "Academia Preuniversitaria Flores · Ciclo Verano 2027 Ayacucho",
+        type: "image/jpeg",
+        alt: "Academia Preuniversitaria Flores · Resultados Examen de Becas y Ciclo Verano 2027 Ayacucho",
       },
     ],
   },
@@ -47,8 +48,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName}`,
     description:
-      "Inscripciones abiertas Ciclo Verano 2027 en Ayacucho · Preuniversitario, Escolar y COAR.",
-    images: [withBasePath("/img/ingresantes-2027.webp")],
+      "Resultados Examen de Becas e inscripciones Ciclo Verano 2027 en Ayacucho · Preuniversitario, Escolar y COAR.",
+    images: [`${siteUrl}${withBasePath("/img/og-portada.jpg")}`],
   },
 };
 
