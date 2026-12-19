@@ -8,6 +8,9 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: siteUrl,
+  },
   title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName} | Ayacucho`,
   description:
     "Inscríbete al Ciclo Verano 2027 en Academia Preuniversitaria Flores (Ayacucho). Programas Preuniversitario UNSCH, Escolar Preuniversitario y COAR. Autorizada por la DREA R.D.R. N.° 373-2025. Donde tu talento florece.",
@@ -29,14 +32,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_PE",
-    url: siteUrl,
+    url: `${siteUrl}/`,
     siteName: siteConfig.brand.name,
     title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName}`,
     description:
-      "Donde tu talento florece. Inscripciones abiertas Preuniversitario, Escolar y COAR en Ayacucho. Descuento S/ 50 para exalumnos hasta el 27 de diciembre.",
+      "Resultados del Examen de Becas e inscripciones abiertas Ciclo Verano 2027 en Ayacucho. Preuniversitario, Escolar y COAR. Alianza Flores & Pluz.",
     images: [
       {
         url: `${siteUrl}${withBasePath("/img/og-portada.jpg")}`,
+        secureUrl: `${siteUrl}${withBasePath("/img/og-portada.jpg")}`,
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -50,6 +54,10 @@ export const metadata: Metadata = {
     description:
       "Resultados Examen de Becas e inscripciones Ciclo Verano 2027 en Ayacucho · Preuniversitario, Escolar y COAR.",
     images: [`${siteUrl}${withBasePath("/img/og-portada.jpg")}`],
+  },
+  other: {
+    "og:image:secure_url": `${siteUrl}${withBasePath("/img/og-portada.jpg")}`,
+    thumbnail: `${siteUrl}${withBasePath("/img/og-portada.jpg")}`,
   },
 };
 
@@ -77,7 +85,7 @@ export default function RootLayout({
     slogan: siteConfig.brand.slogan,
     url: siteUrl,
     logo: `${siteUrl}${siteConfig.brand.logo}`,
-    image: `${siteUrl}/img/ingresantes-2027.webp`,
+    image: `${siteUrl}/img/og-portada.jpg`,
     telephone: `+${siteConfig.contact.whatsappPrimary}`,
     address: {
       "@type": "PostalAddress",
