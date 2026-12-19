@@ -7,7 +7,7 @@ import { siteConfig, withBasePath } from "@/config/siteConfig";
 import { SantaHat } from "./ChristmasDecor";
 
 const NAV_LINKS = [
-  { href: "#examen-becas", label: "Examen de Becas", highlight: true },
+  { href: "#examen-becas", label: "Resultados Becas", highlight: true },
   { href: "#programas", label: "Programas", highlight: false },
   { href: "#ingresantes", label: "Ingresantes", highlight: false },
   { href: "#sedes", label: "Sedes", highlight: false },

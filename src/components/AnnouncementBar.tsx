@@ -57,7 +57,7 @@ export function AnnouncementBar() {
               href="#examen-becas"
               className="underline decoration-dorado underline-offset-2 hover:text-dorado"
             >
-              Examen de Becas por Navidad (Sáb. 19 Dic · S/ 1.00)
+              ¡Ya salieron los Resultados del Examen de Becas!
             </a>{" "}
             · Verano 2027: Exalumnos{" "}
             <strong className="text-dorado">S/ 50 de descuento</strong> hasta el{" "}
