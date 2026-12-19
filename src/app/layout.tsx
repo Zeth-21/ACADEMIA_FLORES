@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     locale: "es_PE",
     url: `${siteUrl}/`,
     siteName: siteConfig.brand.name,
-    title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName}`,
+    title: `${siteConfig.brand.name} · Ayacucho`,
     description:
-      "Resultados del Examen de Becas e inscripciones abiertas Ciclo Verano 2027 en Ayacucho. Preuniversitario, Escolar y COAR. Alianza Flores & Pluz.",
+      "«Donde tu talento florece». Preparación Preuniversitaria (UNSCH), Escolar y COAR en Ayacucho. Alianza Académica Flores & Pluz · Autorizada por la DREA R.D.R. N.° 373-2025.",
     images: [
       {
         url: `${siteUrl}${withBasePath("/img/og-portada.jpg")}`,
@@ -44,15 +44,15 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Academia Preuniversitaria Flores · Resultados Examen de Becas y Ciclo Verano 2027 Ayacucho",
+        alt: "Academia Preuniversitaria Flores · Preuniversitario, Escolar y COAR en Ayacucho",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.brand.name} · ${siteConfig.brand.cycleName}`,
+    title: `${siteConfig.brand.name} · Ayacucho`,
     description:
-      "Resultados Examen de Becas e inscripciones Ciclo Verano 2027 en Ayacucho · Preuniversitario, Escolar y COAR.",
+      "«Donde tu talento florece». Preparación Preuniversitaria, Escolar y COAR en Ayacucho · Alianza Flores & Pluz.",
     images: [`${siteUrl}${withBasePath("/img/og-portada.jpg")}`],
   },
   other: {
