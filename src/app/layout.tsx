@@ -4,7 +4,7 @@ import { siteConfig, withBasePath } from "@/config/siteConfig";
 import "./globals.css";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://academiafloresayacucho.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://academiaflores.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
